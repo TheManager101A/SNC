@@ -9,12 +9,12 @@ import { createServerSupabase } from "@/lib/supabase/server";
 export default async function ProductsAdmin({ searchParams }: { searchParams: Promise<{ q?: string; d?: string; low?: string; saved?: string }> }) {
   const sp = await searchParams;
   const db = await createServerSupabase();
-  let q = db.from("sn_products").select("id, slug, name_ar, price, stock, active, featured, is_demo, image_url, brand:sn_brands(name), department:sn_departments(name_ar)").order("created_at", { ascending: false }).limit(500);
+  let q = db.from("sn_products").select("id, slug, name_ar, price, stock, active, featured, is_demo, image_url, source, source_price, brand:sn_brands(name), department:sn_departments(name_ar)").order("created_at", { ascending: false }).limit(1000);
   if (sp.q) q = q.or(`name_ar.ilike.%${sp.q.replace(/[%,()]/g, " ")}%,name_en.ilike.%${sp.q.replace(/[%,()]/g, " ")}%,barcode.eq.${sp.q.replace(/[%,()]/g, "")}`);
   if (sp.d) q = q.eq("department_id", sp.d);
   if (sp.low) q = q.lte("stock", 5);
   const [{ data }, { data: depts }] = await Promise.all([q, db.from("sn_departments").select("id, name_ar").order("sort")]);
-  const rows = (data ?? []) as unknown as { id: string; slug: string; name_ar: string; price: number; stock: number; active: boolean; featured: boolean; is_demo: boolean; image_url: string | null; brand: { name: string } | null; department: { name_ar: string } | null }[];
+  const rows = (data ?? []) as unknown as { id: string; slug: string; name_ar: string; price: number; stock: number; active: boolean; featured: boolean; is_demo: boolean; image_url: string | null; source: string | null; source_price: number | null; brand: { name: string } | null; department: { name_ar: string } | null }[];
   const demo = rows.filter((r) => r.is_demo).length;
   return (
     <>
@@ -45,14 +45,14 @@ export default async function ProductsAdmin({ searchParams }: { searchParams: Pr
                 <td className="p-3">
                   <Link href={`/admin/products/${r.id}`} className="flex items-center gap-3">
                     <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#F6F0E4]">{r.image_url ? <img src={r.image_url} alt="" className="h-full w-full object-contain" /> : <span className="text-[10px] text-[#6B5D4B]">بدون</span>}</span>
-                    <span className="font-medium">{r.name_ar}</span>
+                    <span className="font-medium" dir="auto">{r.name_ar}</span>
                     {r.is_demo && <Chip>تجريبي</Chip>}
                     {r.featured && <Chip tone="gold">مميز</Chip>}
                   </Link>
                 </td>
                 <td>{r.brand?.name ?? "—"}</td>
                 <td>{r.department?.name_ar ?? "—"}</td>
-                <td className="font-serif text-base">{money(r.price)}</td>
+                <td className="font-serif text-base">{money(r.price)}{r.source_price != null && <span className="block font-sans text-[11px] text-[#6B5D4B]" dir="ltr">${r.source_price}</span>}</td>
                 <td className={r.stock <= 5 ? "font-bold text-[#9B2C2C]" : ""}>{r.stock}</td>
                 <td>
                   <form action={toggleProduct}>

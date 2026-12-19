@@ -38,7 +38,11 @@ export function ProductVisual({
   scale?: number;
 }) {
   if (image)
-    return <img src={image} alt={name} loading="lazy" className="absolute inset-0 h-full w-full object-contain p-6 transition-transform duration-700 group-hover:scale-105" />;
+    return (
+      <span className="absolute inset-[5%] overflow-hidden rounded-[18%_18%_18%_18%/14%] bg-[radial-gradient(circle_at_50%_40%,#FFFFFF,#EFE6D6_85%)]">
+        <img src={image} alt={name} loading="lazy" className="h-full w-full object-contain p-[9%] mix-blend-multiply transition-transform duration-700 group-hover:scale-105" />
+      </span>
+    );
   const h = hash(seed);
   const [body, ink] = BODIES[h % BODIES.length];
   const [w, ht] = SHAPES[(h >> 3) % SHAPES.length];

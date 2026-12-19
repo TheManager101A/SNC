@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useLang } from "./LangProvider";
 import { Monogram } from "./Monogram";
 
 export type Slide = { kicker: string; title: string; accent?: string; subtitle: string; image?: string | null; link: string; cta: string };
@@ -10,6 +11,7 @@ const DURATION = 6500;
 
 /** Cinematic hero: the logo draws itself on a gold orbit stage while headline slides rotate automatically. */
 export function Hero({ slides, stats }: { slides: Slide[]; stats: { n: string; t: string }[] }) {
+  const { T } = useLang();
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
@@ -35,23 +37,23 @@ export function Hero({ slides, stats }: { slides: Slide[]; stats: { n: string; t
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"
-      aria-label="العروض الرئيسية"
+      aria-label={T("h1Kicker")}
     >
       {/* slide photo backdrop (only when the slide has a photo) */}
       {slides.map((x, k) =>
         x.image ? (
           <div key={k} aria-hidden="true" className={`absolute inset-0 transition-opacity duration-[1400ms] ${k === i ? "opacity-100" : "opacity-0"}`}>
             <img src={x.image} alt="" className={`h-full w-full object-cover opacity-35 ${k === i ? "kenburns" : ""}`} />
-            <div className="absolute inset-0 bg-gradient-to-l from-ink via-ink/85 to-ink/40" />
+            <div className="absolute inset-0 bg-gradient-to-l from-ink via-ink/85 to-ink/40 ltr:bg-gradient-to-r" />
           </div>
         ) : null,
       )}
-      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-20 h-[520px] w-[520px] rounded-full bg-gold/10 blur-[120px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -end-40 top-20 h-[520px] w-[520px] rounded-full bg-gold/10 blur-[120px]" />
 
-      <div className="relative mx-auto grid min-h-[640px] max-w-[1360px] items-center gap-10 px-5 pb-20 pt-8 md:px-10 lg:grid-cols-[1.05fr_1fr]">
+      <div className="relative mx-auto grid min-h-[640px] max-w-none items-center gap-10 px-5 pb-20 pt-8 md:px-10 lg:grid-cols-[1.05fr_1fr] 2xl:min-h-[760px]">
         <div key={i} className="relative z-10">
           <p className="rise eyebrow mb-5 text-lg">{s.kicker}</p>
-          <h1 className="rise font-display text-[44px] font-semibold leading-[1.12] sm:text-6xl lg:text-[74px]" style={{ animationDelay: ".15s" }}>
+          <h1 className="rise font-display text-[40px] font-semibold leading-[1.12] sm:text-6xl lg:text-[68px] 2xl:text-[84px]" style={{ animationDelay: ".15s" }}>
             {s.title}
             {s.accent && (
               <>
@@ -63,9 +65,9 @@ export function Hero({ slides, stats }: { slides: Slide[]; stats: { n: string; t
           <p className="rise mt-7 max-w-[540px] text-lg leading-[1.9] text-sand" style={{ animationDelay: ".3s" }}>{s.subtitle}</p>
           <div className="rise mt-9 flex flex-wrap gap-3.5" style={{ animationDelay: ".45s" }}>
             <Link href={s.link} className="btn-gold shine h-14 px-9 text-base">
-              {s.cta} <span aria-hidden="true">←</span>
+              {s.cta} <span aria-hidden="true" className="inline-block ltr:rotate-180">←</span>
             </Link>
-            <Link href="/cart?mode=wholesale" className="btn-ghost h-14">أنا صاحب صالون / محل</Link>
+            <Link href="/cart?mode=wholesale" className="btn-ghost h-14">{T("iAmSalon")}</Link>
           </div>
           <div className="rise mt-14 flex flex-wrap gap-11" style={{ animationDelay: ".6s" }}>
             {stats.map((x) => (
@@ -107,12 +109,12 @@ export function Hero({ slides, stats }: { slides: Slide[]; stats: { n: string; t
       </div>
 
       {n > 1 && (
-        <div className="absolute inset-x-0 bottom-8 z-10 mx-auto flex max-w-[1360px] items-center gap-3 px-5 md:px-10">
+        <div className="absolute inset-x-0 bottom-8 z-10 mx-auto flex max-w-none items-center gap-3 px-4 sm:px-6 lg:px-10 2xl:px-16">
           {slides.map((x, k) => (
             <button
               key={k}
               onClick={() => setI(k)}
-              aria-label={`الشريحة ${k + 1}: ${x.kicker}`}
+              aria-label={`${k + 1}: ${x.kicker}`}
               aria-current={k === i}
               className="relative h-1 w-16 overflow-hidden rounded-full bg-line-2"
             >

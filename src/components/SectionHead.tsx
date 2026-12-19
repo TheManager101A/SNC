@@ -10,7 +10,7 @@ export function SectionHead({ eyebrow, title, more, side }: { eyebrow: string; t
       {side && <p className="max-w-sm leading-8 text-mute">{side}</p>}
       {more && (
         <Link href={more.href} className="text-gold transition-colors hover:text-gold-2">
-          {more.t} ←
+          {more.t} <span aria-hidden="true" className="inline-block ltr:rotate-180">←</span>
         </Link>
       )}
     </div>

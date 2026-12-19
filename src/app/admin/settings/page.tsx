@@ -1,4 +1,5 @@
-import { addAdmin, saveSettings } from "@/app/admin/actions";
+import { addAdmin, repriceFromSupplier, saveSettings } from "@/app/admin/actions";
+import { ConfirmButton } from "@/components/admin/Confirm";
 import { EntityForm } from "@/components/admin/EntityForm";
 import { Card, PageHead, btnLine, inp, lbl } from "@/components/admin/ui";
 import { createServerSupabase } from "@/lib/supabase/server";
@@ -30,8 +31,20 @@ export default async function SettingsAdmin() {
                 <label key={k} className={lbl}>{t}<input name={`s_${k}`} defaultValue={s[k] ?? ""} dir={ltr ? "ltr" : undefined} className={inp} /></label>
               ))}
             </div>
-            <label className={lbl}>نبذة «من نحن»<textarea name="s_about" rows={5} defaultValue={s.about ?? ""} className={`${inp} h-auto py-2.5`} /></label>
+            <label className={lbl}>نبذة «من نحن»<textarea name="s_about" rows={4} defaultValue={s.about ?? ""} className={`${inp} h-auto py-2.5`} /></label>
+            <label className={lbl}>About (English)<textarea name="s_about_en" rows={3} dir="ltr" defaultValue={s.about_en ?? ""} className={`${inp} h-auto py-2.5`} /></label>
+            <label className={lbl}>О нас (Русский)<textarea name="s_about_ru" rows={3} dir="ltr" defaultValue={s.about_ru ?? ""} className={`${inp} h-auto py-2.5`} /></label>
           </EntityForm>
+        </Card>
+        <div className="grid gap-5">
+        <Card>
+          <h2 className="mb-2 font-display text-xl">تسعير البضاعة المستوردة</h2>
+          <p className="mb-4 text-sm text-[#6B5D4B]">منتجات Christina وKART مسعّرة من سعر الشركة بالدولار × سعر الصرف. غيّر السعر أو أضف نسبة ربح وأعد التسعير لكل المنتجات المستوردة دفعة واحدة.</p>
+          <form action={repriceFromSupplier} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+            <label className={lbl}>سعر الدولار (₪)<input name="rate" inputMode="decimal" defaultValue={s.usd_rate ?? "3.0"} className={inp} /></label>
+            <label className={lbl}>نسبة الربح %<input name="markup" inputMode="decimal" defaultValue={s.markup ?? "0"} className={inp} /></label>
+            <ConfirmButton message="إعادة تسعير كل المنتجات المستوردة؟ الأسعار اليدوية لهذه المنتجات ستُستبدل." className={btnLine}>أعد التسعير</ConfirmButton>
+          </form>
         </Card>
         <Card>
           <h2 className="mb-3 font-display text-xl">حسابات الإدارة</h2>
@@ -44,6 +57,7 @@ export default async function SettingsAdmin() {
             <button className={btnLine}>إضافة</button>
           </form>
         </Card>
+        </div>
       </div>
     </>
   );

@@ -2,80 +2,79 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StepTracker } from "@/components/StepTracker";
-import { getDepartment, getDepartmentBrands, getSections } from "@/lib/catalog";
+import { getDepartment, getDepartmentBrands, getSections, getUsedSections } from "@/lib/catalog";
+import { pick } from "@/lib/i18n";
+import { getT } from "@/lib/lang-server";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ dept: string }> }) {
   const d = await getDepartment((await params).dept);
-  return { title: d?.name_ar ?? "القسم" };
+  return { title: d?.name_en ?? "Department" };
 }
 
+const chip = (on: boolean) => `flex h-10 items-center rounded-full border px-4 text-sm transition-colors sm:h-11 sm:px-5 ${on ? "border-gold bg-gold text-ink" : "border-line-2 text-sand hover:border-gold/60"}`;
+
 export default async function DeptPage({ params, searchParams }: { params: Promise<{ dept: string }>; searchParams: Promise<{ s?: string }> }) {
-  const [{ dept }, { s }] = await Promise.all([params, searchParams]);
+  const [{ dept }, { s }, { lang, T }] = await Promise.all([params, searchParams, getT()]);
   const d = await getDepartment(dept);
   if (!d) notFound();
-  const sections = await getSections(d.id);
+  const [all, used] = await Promise.all([getSections(d.id), getUsedSections(d.id)]);
+  const sections = all.filter((x) => used.has(x.id));
   const section = sections.find((x) => x.slug === s);
   const brands = await getDepartmentBrands(d.id, section?.id);
   const qs = section ? `?s=${section.slug}` : "";
+  const dn = pick(d, "name", lang);
 
   return (
-    <div className="mx-auto max-w-[1360px] px-5 pb-24 pt-10 md:px-10">
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+    <div className="mx-auto max-w-none px-4 pb-24 pt-10 sm:px-6 lg:px-10 2xl:px-16">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-6 sm:mb-10">
         <div>
           <p className="eyebrow rise mb-2.5" style={{ color: d.accent }}>{d.name_en.toUpperCase()}</p>
-          <h1 className="rise font-display text-5xl font-semibold md:text-[56px]" style={{ animationDelay: ".1s" }}>اختر الشركة</h1>
-          <p className="rise mt-3 text-sand" style={{ animationDelay: ".2s" }}>الشركات المتوفرة في قسم {d.name_ar}</p>
+          <h1 className="rise font-display text-4xl font-semibold sm:text-5xl md:text-[56px]" style={{ animationDelay: ".1s" }}>{T("pickBrand")}</h1>
+          <p className="rise mt-3 text-sand" style={{ animationDelay: ".2s" }}>{T("brandsIn")} {dn}</p>
         </div>
-        <StepTracker step={2} dept={{ slug: d.slug, name: d.name_ar }} />
+        <StepTracker step={2} dept={{ slug: d.slug, name: dn }} />
       </div>
 
       {sections.length > 0 && (
-        <div className="rise mb-10 flex flex-wrap gap-2.5" style={{ animationDelay: ".25s" }}>
-          <Link href={`/shop/${d.slug}`} className={`flex h-11 items-center rounded-full border px-5 text-sm ${!section ? "border-gold bg-gold text-ink" : "border-line-2 text-sand hover:border-gold/60"}`}>
-            الكل
-          </Link>
+        <div className="rise no-scrollbar -mx-4 mb-10 flex gap-2.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0" style={{ animationDelay: ".25s" }}>
+          <Link href={`/shop/${d.slug}`} className={`${chip(!section)} shrink-0`}>{T("all")}</Link>
           {sections.map((x) => (
-            <Link
-              key={x.id}
-              href={`/shop/${d.slug}?s=${x.slug}`}
-              className={`flex h-11 items-center rounded-full border px-5 text-sm transition-colors ${section?.id === x.id ? "border-gold bg-gold text-ink" : "border-line-2 text-sand hover:border-gold/60"}`}
-            >
-              {x.name_ar}
-            </Link>
+            <Link key={x.id} href={`/shop/${d.slug}?s=${x.slug}`} className={`${chip(section?.id === x.id)} shrink-0 whitespace-nowrap`}>{pick(x, "name", lang)}</Link>
           ))}
         </div>
       )}
 
       {brands.length === 0 ? (
         <div className="rise grid place-items-center rounded-[30px] border border-dashed border-line-2 px-6 py-24 text-center">
-          <p className="font-display text-2xl">قريباً في هذا القسم</p>
-          <p className="mt-3 max-w-md text-mute">نجهّز تشكيلة الشركات والمنتجات لهذا القسم. تواصل معنا إن كنت تبحث عن منتج معيّن.</p>
-          <Link href="/contact" className="btn-gold mt-7">تواصل معنا</Link>
+          <p className="font-display text-2xl">{T("soon")}</p>
+          <p className="mt-3 max-w-md text-mute">{T("soonD")}</p>
+          <Link href="/contact" className="btn-gold mt-7">{T("contactUs")}</Link>
         </div>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 2xl:grid-cols-4">
           {brands.map((b, k) => (
             <Link
               key={b.id}
               href={`/shop/${d.slug}/${b.slug}${qs}`}
-              className="group rise relative grid h-[240px] place-items-center overflow-hidden rounded-[28px] border border-line bg-coal text-center transition-all duration-500 hover:-translate-y-2 hover:border-gold/60"
+              className="group rise relative grid h-[220px] place-items-center overflow-hidden rounded-[28px] border border-line bg-coal text-center transition-all duration-500 hover:-translate-y-2 hover:border-gold/60 sm:h-[260px]"
               style={{ animationDelay: `${k * 80}ms` }}
             >
               {b.cover_url && <img src={b.cover_url} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25 transition-all duration-700 group-hover:scale-105 group-hover:opacity-40" />}
-              <span aria-hidden="true" className="orbit absolute -bottom-24 -left-16 h-56 w-56 rounded-full border border-dashed border-[#4A3F33]" />
+              <span aria-hidden="true" className="orbit absolute -bottom-24 -start-16 h-56 w-56 rounded-full border border-dashed border-[#4A3F33]" />
+              <span aria-hidden="true" className="orbit-rev absolute -end-10 -top-10 h-32 w-32 rounded-full border border-[#2E2721]" />
               <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(201,169,110,.18),transparent_60%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              <span className="absolute right-6 top-5 text-[13px] text-mute">{b.count} منتج</span>
+              <span className="absolute end-6 top-5 text-[13px] text-mute">{b.count} {T("productsCount")}</span>
               <div className="relative px-6">
                 {b.logo_url ? (
                   <img src={b.logo_url} alt={b.name} className="mx-auto max-h-20 w-auto object-contain" />
                 ) : (
-                  <span className="block font-serif text-[34px] tracking-[.14em] text-cream transition-colors group-hover:text-gold-2">{b.name}</span>
+                  <span className="block font-serif text-[40px] tracking-[.14em] text-cream transition-colors group-hover:text-gold-2">{b.name}</span>
                 )}
-                {b.description && <span className="mt-2 block text-sm text-mute">{b.description}</span>}
+                <span className="mt-2 block text-sm text-mute">{pick(b, "description", lang, "description")}</span>
               </div>
-              <span className="absolute bottom-5 text-sm text-gold opacity-0 transition-all duration-500 group-hover:opacity-100">عرض المنتجات ←</span>
+              <span className="absolute bottom-5 text-sm text-gold opacity-0 transition-all duration-500 group-hover:opacity-100">{T("viewProducts")} <span aria-hidden="true" className="inline-block ltr:rotate-180">←</span></span>
             </Link>
           ))}
         </div>

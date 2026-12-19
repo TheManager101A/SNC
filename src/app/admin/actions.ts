@@ -62,6 +62,9 @@ export async function saveProduct(_: unknown, f: FormData): Promise<{ error?: st
     const row = {
       name_ar: name,
       name_en: str(f, "name_en"),
+      name_ru: str(f, "name_ru"),
+      description_en: str(f, "description_en"),
+      description_ru: str(f, "description_ru"),
       brand_id: str(f, "brand_id"),
       department_id: str(f, "department_id"),
       section_id: str(f, "section_id"),
@@ -246,6 +249,20 @@ export async function saveSettings(_: unknown, f: FormData): Promise<{ ok?: bool
   if (error) return { error: error.message };
   revalidatePath("/", "layout");
   return { ok: true };
+}
+
+/** Re-prices every imported product from the supplier price × the dollar rate in settings (rounded up). */
+export async function repriceFromSupplier(f: FormData) {
+  const db = await ctx();
+  const rate = Number(f.get("rate"));
+  const markup = Number(f.get("markup") || 0);
+  if (!(rate > 0)) return;
+  const { data } = await db.from("sn_products").select("id, source_price").not("source_price", "is", null);
+  for (const r of data ?? []) {
+    await db.from("sn_products").update({ price: Math.ceil(Number(r.source_price) * rate * (1 + markup / 100)) }).eq("id", r.id);
+  }
+  await db.from("sn_settings").upsert([{ key: "usd_rate", value: String(rate) }, { key: "markup", value: String(markup) }]);
+  revalidatePath("/", "layout");
 }
 
 export async function addAdmin(f: FormData) {

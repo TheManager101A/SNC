@@ -1,14 +1,16 @@
 import Link from "next/link";
+import { getT } from "@/lib/lang-server";
 
 /** The three-step path of the shop: department → brand → products. */
-export function StepTracker({ step, dept, brand }: { step: 1 | 2 | 3; dept?: { slug: string; name: string }; brand?: { slug: string; name: string } }) {
+export async function StepTracker({ step, dept, brand }: { step: 1 | 2 | 3; dept?: { slug: string; name: string }; brand?: { slug: string; name: string } }) {
+  const { T } = await getT();
   const steps = [
-    { n: "01", t: dept?.name ?? "القسم", href: "/shop" },
-    { n: "02", t: brand?.name ?? "الشركة", href: dept ? `/shop/${dept.slug}` : undefined },
-    { n: "03", t: "المنتجات", href: undefined as string | undefined },
+    { n: "01", t: dept?.name ?? T("stepDept"), href: "/shop" },
+    { n: "02", t: brand?.name ?? T("stepBrand"), href: dept ? `/shop/${dept.slug}` : undefined },
+    { n: "03", t: T("stepProducts"), href: undefined as string | undefined },
   ];
   return (
-    <ol className="flex flex-wrap items-center gap-2" aria-label="مراحل التسوّق">
+    <ol className="flex flex-wrap items-center gap-2" aria-label={T("theShop")}>
       {steps.map((s, i) => {
         const done = i + 1 < step;
         const cur = i + 1 === step;

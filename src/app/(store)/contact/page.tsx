@@ -1,25 +1,28 @@
 import { InfoHero } from "@/components/InfoHero";
 import { getSettings } from "@/lib/catalog";
+import { getT } from "@/lib/lang-server";
+import { tri } from "@/lib/tri";
 
-export const metadata = { title: "تواصل معنا" };
+export const metadata = { title: "Contact" };
 export const dynamic = "force-dynamic";
 
 export default async function ContactPage() {
-  const s = await getSettings();
+  const [s, { lang: l }] = await Promise.all([getSettings(), getT()]);
   const wa = s.whatsapp?.replace(/\D/g, "");
+  const follow = tri(l, { ar: "تابعنا", en: "Follow us", ru: "Подписаться" });
   const rows = [
-    wa && { t: "واتساب", v: s.whatsapp, href: `https://wa.me/${wa}`, ltr: true },
-    s.phone && { t: "اتصال", v: s.phone, href: `tel:${s.phone}`, ltr: true },
-    s.address && { t: "العنوان", v: s.address },
-    s.instagram && { t: "Instagram", v: "تابعنا", href: s.instagram },
-    s.facebook && { t: "Facebook", v: "تابعنا", href: s.facebook },
-    s.tiktok && { t: "TikTok", v: "تابعنا", href: s.tiktok },
+    wa && { t: "WhatsApp", v: s.whatsapp, href: `https://wa.me/${wa}`, ltr: true },
+    s.phone && { t: tri(l, { ar: "اتصال", en: "Phone", ru: "Телефон" }), v: s.phone, href: `tel:${s.phone}`, ltr: true },
+    s.address && { t: tri(l, { ar: "العنوان", en: "Address", ru: "Адрес" }), v: s.address },
+    s.instagram && { t: "Instagram", v: follow, href: s.instagram },
+    s.facebook && { t: "Facebook", v: follow, href: s.facebook },
+    s.tiktok && { t: "TikTok", v: follow, href: s.tiktok },
   ].filter(Boolean) as { t: string; v: string; href?: string; ltr?: boolean }[];
   return (
     <>
-      <InfoHero eyebrow="CONTACT" title="تواصل معنا" lead="للاستفسار عن المنتجات، أسعار الجملة، الدورات أو الخدمات — نحن هنا." />
-      <div className="mx-auto grid max-w-[1360px] gap-5 px-5 py-20 sm:grid-cols-2 lg:grid-cols-3 md:px-10">
-        {rows.length === 0 && <p className="text-mute">بيانات التواصل تُضاف قريباً.</p>}
+      <InfoHero eyebrow="CONTACT" title={tri(l, { ar: "تواصل معنا", en: "Contact us", ru: "Свяжитесь с нами" })} lead={tri(l, { ar: "للاستفسار عن المنتجات، أسعار الجملة، الدورات أو الخدمات — نحن هنا.", en: "Questions about products, wholesale prices, courses or services — we're here.", ru: "Вопросы о продукции, оптовых ценах, курсах и услугах — мы на связи." })} />
+      <div className="mx-auto grid max-w-none gap-5 px-4 py-20 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-10 2xl:px-16">
+        {rows.length === 0 && <p className="text-mute">{tri(l, { ar: "بيانات التواصل تُضاف قريباً.", en: "Contact details coming soon.", ru: "Контакты скоро появятся." })}</p>}
         {rows.map((r, k) => {
           const inner = (<><p className="text-sm text-mute">{r.t}</p><p className="mt-2 font-display text-2xl" dir={r.ltr ? "ltr" : undefined}>{r.v}</p></>);
           return r.href ? (

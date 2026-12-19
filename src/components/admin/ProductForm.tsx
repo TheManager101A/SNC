@@ -7,7 +7,7 @@ import { btnGold, inp, lbl } from "./ui";
 type Opt = { id: string; name: string };
 type Sec = { id: string; department_id: string; name_ar: string };
 export type ProductRow = {
-  id?: string; name_ar?: string; name_en?: string | null; brand_id?: string | null; department_id?: string | null; section_id?: string | null;
+  id?: string; name_ar?: string; name_en?: string | null; name_ru?: string | null; description_en?: string | null; description_ru?: string | null; source?: string | null; source_url?: string | null; source_price?: number | null; source_currency?: string | null; brand_id?: string | null; department_id?: string | null; section_id?: string | null;
   description?: string | null; size_label?: string | null; price?: number; compare_price?: number | null; stock?: number; sku?: string | null;
   barcode?: string | null; tag?: string | null; featured?: boolean; active?: boolean; image_url?: string | null; images?: string[];
 };
@@ -21,9 +21,16 @@ export function ProductForm({ p = {}, brands, depts, sections }: { p?: ProductRo
     <form action={action} className="grid gap-5 xl:grid-cols-[2fr_1fr]">
       {p.id && <input type="hidden" name="id" value={p.id} />}
       <div className="grid gap-4 rounded-3xl bg-white p-6">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className={lbl}>اسم المنتج (عربي) *<input name="name_ar" required defaultValue={p.name_ar} className={inp} /></label>
-          <label className={lbl}>الاسم بالإنجليزي<input name="name_en" defaultValue={p.name_en ?? ""} dir="ltr" className={inp} /></label>
+        {p.source && (
+          <div className="rounded-2xl bg-[#FBF8F2] p-3 text-sm text-[#5A4B3A]">
+            مستورد من موقع {p.source === "kart" ? "KART" : "Christina"} — سعر الشركة: <b dir="ltr">{p.source_price} {p.source_currency}</b>
+            {p.source_url && <> · <a href={p.source_url} target="_blank" rel="noreferrer" className="underline">صفحة المنتج عند الشركة ↗</a></>}
+          </div>
+        )}
+        <div className="grid gap-4 sm:grid-cols-3">
+          <label className={lbl}>اسم المنتج (عربي) *<input name="name_ar" required defaultValue={p.name_ar} dir="auto" className={inp} /></label>
+          <label className={lbl}>English<input name="name_en" defaultValue={p.name_en ?? ""} dir="ltr" className={inp} /></label>
+          <label className={lbl}>Русский<input name="name_ru" defaultValue={p.name_ru ?? ""} dir="ltr" className={inp} /></label>
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
           <label className={lbl}>القسم
@@ -45,7 +52,11 @@ export function ProductForm({ p = {}, brands, depts, sections }: { p?: ProductRo
             </select>
           </label>
         </div>
-        <label className={lbl}>الوصف<textarea name="description" rows={5} defaultValue={p.description ?? ""} className={`${inp} h-auto py-2.5`} /></label>
+        <label className={lbl}>الوصف (عربي)<textarea name="description" rows={4} defaultValue={p.description ?? ""} className={`${inp} h-auto py-2.5`} /></label>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className={lbl}>Description (English)<textarea name="description_en" rows={4} dir="ltr" defaultValue={p.description_en ?? ""} className={`${inp} h-auto py-2.5`} /></label>
+          <label className={lbl}>Описание (Русский)<textarea name="description_ru" rows={4} dir="ltr" defaultValue={p.description_ru ?? ""} className={`${inp} h-auto py-2.5`} /></label>
+        </div>
         <div className="grid gap-4 sm:grid-cols-4">
           <label className={lbl}>السعر (₪) *<input name="price" required inputMode="decimal" defaultValue={p.price ?? ""} className={inp} /></label>
           <label className={lbl}>السعر قبل الخصم<input name="compare_price" inputMode="decimal" defaultValue={p.compare_price ?? ""} className={inp} /></label>

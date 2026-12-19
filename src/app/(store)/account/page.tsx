@@ -45,6 +45,10 @@ function AuthForm({ next }: { next: string }) {
         options: { emailRedirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent(next)}`, data: { full_name: f.get("name"), site: "star-nation" } },
       });
       setBusy(false);
+      const code = (error as { code?: string } | null)?.code;
+      if (code === "email_address_invalid") return setMsg({ t: L({ ar: "هذا البريد غير مقبول، استخدم بريداً حقيقياً تملكه", en: "This email is not accepted, use a real email you own", ru: "Этот email не принят, используйте настоящий адрес", he: "האימייל לא התקבל, השתמשו בכתובת אמיתית" }) });
+      if (code === "over_email_send_rate_limit") return setMsg({ t: L({ ar: "تم تجاوز حد رسائل التأكيد، حاول بعد ساعة", en: "Too many confirmation emails, try again in an hour", ru: "Слишком много писем, попробуйте через час", he: "יותר מדי הודעות אימות, נסו שוב בעוד שעה" }) });
+      if (code === "weak_password") return setMsg({ t: L({ ar: "كلمة المرور ضعيفة، اختر كلمة أطول وأقوى", en: "Password is too weak, choose a longer one", ru: "Слишком слабый пароль", he: "הסיסמה חלשה מדי" }) });
       if (error) return setMsg({ t: error.message.includes("registered") ? L({ ar: "هذا البريد مسجّل، سجّل دخولك", en: "This email is registered, please sign in", ru: "Email уже зарегистрирован, войдите", he: "האימייל רשום, נא להתחבר" }) : L({ ar: "تعذّر إنشاء الحساب، تأكد من البيانات (كلمة المرور 6 أحرف على الأقل)", en: "Could not create the account (password must be at least 6 characters)", ru: "Не удалось создать аккаунт (пароль от 6 символов)", he: "לא ניתן ליצור חשבון (סיסמה של 6 תווים לפחות)" }) });
       if (data.session) {
         router.replace(next);

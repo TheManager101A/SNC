@@ -80,8 +80,8 @@ export function Hero({ slides, stats }: { slides: Slide[]; stats: { n: string; t
         </div>
 
         {/* logo stage */}
-        <div className="relative order-first grid h-[330px] place-items-center overflow-hidden sm:h-[420px] lg:order-none lg:h-[600px] lg:overflow-visible" aria-hidden="true">
-          <div className="relative grid h-[600px] w-[600px] shrink-0 scale-[.55] place-items-center sm:scale-[.7] lg:scale-100">
+        <div className="relative order-first grid place-items-center overflow-x-clip lg:order-none lg:h-[600px] lg:overflow-visible" aria-hidden="true">
+          <div className="relative -my-[135px] grid h-[600px] w-[600px] shrink-0 scale-[.55] place-items-center sm:-my-[90px] sm:scale-[.7] lg:my-0 lg:scale-100">
           <div className="absolute h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,#2A221B_0%,#14110F_55%,transparent_72%)]" />
           <div className="orbit absolute h-[520px] w-[520px] rounded-full border border-dashed border-[#4A3F33]">
             <span className="absolute -top-1.5 left-1/2 h-3 w-3 rounded-full bg-gold shadow-[0_0_24px_#C9A96E]" />

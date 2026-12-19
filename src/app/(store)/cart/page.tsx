@@ -70,10 +70,10 @@ function CartInner() {
         </div>
       ) : (
         <div className="grid items-start gap-7 lg:grid-cols-[1.6fr_1fr] 2xl:grid-cols-[2fr_1fr]">
-          <div className="rounded-[28px] border border-[#241F1B] bg-coal px-5 py-2 md:px-7">
+          <div className="rounded-[28px] border border-[var(--line-soft)] bg-coal px-5 py-2 md:px-7">
             {items.map((it, k) => (
-              <div key={it.productId} className="rise grid grid-cols-[72px_1fr] items-center gap-4 border-b border-[#241F1B] py-5 sm:grid-cols-[84px_1fr_auto_auto]" style={{ animationDelay: `${k * 60}ms` }}>
-                <div className="relative grid h-[72px] w-[72px] place-items-center overflow-hidden rounded-[20px] bg-[radial-gradient(circle_at_50%_60%,#3A2E25,#17130F_75%)] sm:h-[84px] sm:w-[84px]">
+              <div key={it.productId} className="rise grid grid-cols-[72px_1fr] items-center gap-4 border-b border-[var(--line-soft)] py-5 sm:grid-cols-[84px_1fr_auto_auto]" style={{ animationDelay: `${k * 60}ms` }}>
+                <div className="relative grid h-[72px] w-[72px] place-items-center overflow-hidden rounded-[20px] bg-[radial-gradient(circle_at_50%_60%,var(--stage1),var(--color-coal-2)_75%)] sm:h-[84px] sm:w-[84px]">
                   <ProductVisual name={it.name} image={it.image} seed={it.productId} scale={0.4} />
                 </div>
                 <div className="min-w-0">
@@ -103,7 +103,7 @@ function CartInner() {
 
           <aside className="flex flex-col gap-5">
             {mode === "retail" ? (
-              <div className="rounded-[28px] border border-[#241F1B] bg-coal p-7">
+              <div className="rounded-[28px] border border-[var(--line-soft)] bg-coal p-7">
                 <h2 className="mb-5 font-display text-2xl">{T("summary")}</h2>
                 <div className="flex justify-between py-2 text-sand"><span>{T("subtotal")}</span><span>{money(total)}</span></div>
                 <div className="flex justify-between py-2 text-sand"><span>{T("delivery")}</span><span>{T("byCity")}</span></div>
@@ -114,14 +114,14 @@ function CartInner() {
             ) : email === undefined ? (
               <div className="h-64 animate-pulse rounded-[28px] bg-coal" />
             ) : email === null ? (
-              <div className="rounded-[28px] bg-[linear-gradient(150deg,#C9A96E,#E6CFA0_60%,#B08F57)] p-7 text-ink">
+              <div data-theme="dark" className="rounded-[28px] bg-[linear-gradient(150deg,#C9A96E,#E6CFA0_60%,#B08F57)] p-7 text-ink">
                 <p className="mb-2 font-serif text-sm tracking-[.3em]">WHOLESALE QUOTE</p>
                 <h2 className="font-display text-2xl">{T("loginTrader")}</h2>
                 <p className="mt-2 leading-7 text-[#3A2E25]">{T("loginTraderD")}</p>
                 <Link href="/account?next=/cart?mode=wholesale" className="mt-6 flex h-14 items-center justify-center rounded-full bg-ink font-bold text-cream">{T("loginOrRegister")}</Link>
               </div>
             ) : (
-              <form onSubmit={submitQuote} className="rounded-[28px] border border-[#241F1B] bg-coal p-7">
+              <form onSubmit={submitQuote} className="rounded-[28px] border border-[var(--line-soft)] bg-coal p-7">
                 <p className="eyebrow mb-1 text-xs">WHOLESALE QUOTE</p>
                 <h2 className="mb-5 font-display text-2xl">{T("quoteDetails")}</h2>
                 <div className="grid gap-3">
@@ -137,7 +137,7 @@ function CartInner() {
                   <label className="text-sm text-sand">{T("address")}<input name="address" className="field mt-1.5" /></label>
                   <label className="text-sm text-sand">{T("noteAdmin")}<textarea name="notes" rows={3} className="field mt-1.5" /></label>
                 </div>
-                {err && <p role="alert" className="mt-3 text-sm text-[#E8A0A0]">{err}</p>}
+                {err && <p role="alert" className="mt-3 text-sm text-[var(--err)]">{err}</p>}
                 <button disabled={busy} className="btn-gold shine mt-5 h-14 w-full text-base">{busy ? T("sending") : T("sendQuote")}</button>
                 <ol className="mt-6 grid gap-3 text-sm text-mute">
                   <li>{T("q1")}</li>

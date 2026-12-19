@@ -52,7 +52,7 @@ export function CartDrawer() {
           ) : (
             items.map((it) => (
               <div key={it.productId} className="flex gap-4 border-b border-line py-5">
-                <div className="relative grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_60%,#3A2E25,#17130F_75%)]">
+                <div className="relative grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_60%,var(--stage1),var(--color-coal-2)_75%)]">
                   <ProductVisual name={it.name} image={it.image} seed={it.productId} scale={0.35} />
                 </div>
                 <div className="min-w-0 flex-1">

@@ -9,7 +9,7 @@ import { getT } from "@/lib/lang-server";
 export const metadata: Metadata = { title: "Shop" };
 export const dynamic = "force-dynamic";
 
-const BG = ["linear-gradient(160deg,#3A2E25,#17130F)", "linear-gradient(160deg,#2B2622,#121010)", "linear-gradient(160deg,#4A2A30,#1A1012)", "linear-gradient(160deg,#2E2A26,#121010)", "linear-gradient(160deg,#283035,#0F1214)", "linear-gradient(160deg,#35302A,#13110F)"];
+const BG = ["var(--door-1)", "var(--door-2)", "var(--door-3)", "var(--door-4)", "var(--door-5)", "var(--door-6)"];
 
 export default async function ShopPage() {
   const [depts, { lang, T }] = await Promise.all([getDepartments(), getT()]);
@@ -27,11 +27,11 @@ export default async function ShopPage() {
           <Link
             key={d.id}
             href={`/shop/${d.slug}`}
-            className="group rise relative flex h-[250px] flex-col justify-end overflow-hidden rounded-[24px] border border-line p-5 sm:h-[340px] sm:rounded-[30px] sm:p-8 transition-all duration-500 hover:-translate-y-2 hover:border-gold/50"
+            className="card-lift group rise relative flex h-[250px] flex-col justify-end overflow-hidden rounded-[24px] border border-line p-5 sm:h-[340px] sm:rounded-[30px] sm:p-8 transition-all duration-500 hover:-translate-y-2 hover:border-gold/50"
             style={{ background: BG[k % BG.length], animationDelay: `${k * 80}ms` }}
           >
-            <span aria-hidden="true" className="orbit absolute -end-20 -top-20 h-64 w-64 rounded-full border border-dashed border-[#4A3F33] opacity-60" />
-            <span className="absolute start-5 top-5 truncate font-serif text-xs tracking-[.22em] sm:start-8 sm:top-7 sm:text-base" style={{ color: d.accent }}>{d.name_en.toUpperCase()}</span>
+            <span aria-hidden="true" className="orbit absolute -end-20 -top-20 h-64 w-64 rounded-full border border-dashed border-[var(--orbit)] opacity-60" />
+            <span className="door-accent absolute start-5 top-5 truncate font-serif text-xs tracking-[.22em] sm:start-8 sm:top-7 sm:text-base" style={{ color: d.accent }}>{d.name_en.toUpperCase()}</span>
             <span className="absolute end-5 top-5 font-serif text-xl text-taupe sm:end-8 sm:top-7 sm:text-2xl">0{k + 1}</span>
             <DeptArt slug={d.slug} />
             <h2 className="relative font-display text-xl font-semibold sm:text-3xl">{pick(d, "name", lang)}</h2>

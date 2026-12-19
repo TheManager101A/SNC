@@ -34,6 +34,7 @@ export default async function SettingsAdmin() {
             <label className={lbl}>نبذة «من نحن»<textarea name="s_about" rows={4} defaultValue={s.about ?? ""} className={`${inp} h-auto py-2.5`} /></label>
             <label className={lbl}>About (English)<textarea name="s_about_en" rows={3} dir="ltr" defaultValue={s.about_en ?? ""} className={`${inp} h-auto py-2.5`} /></label>
             <label className={lbl}>О нас (Русский)<textarea name="s_about_ru" rows={3} dir="ltr" defaultValue={s.about_ru ?? ""} className={`${inp} h-auto py-2.5`} /></label>
+            <label className={lbl}>אודות (עברית)<textarea name="s_about_he" rows={3} dir="rtl" defaultValue={s.about_he ?? ""} className={`${inp} h-auto py-2.5`} /></label>
           </EntityForm>
         </Card>
         <div className="grid gap-5">

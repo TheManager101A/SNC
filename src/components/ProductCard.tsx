@@ -67,16 +67,16 @@ export function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
       ref={ref}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="tilt group reveal relative flex flex-col overflow-hidden rounded-[26px] border border-line bg-coal-2 hover:border-[#4A3F33]"
+      className="tilt group reveal relative flex flex-col overflow-hidden rounded-[26px] border border-line bg-coal-2 hover:border-[var(--orbit)]"
       style={{ transitionDelay: `${(index % 4) * 70}ms` }}
     >
       <Link href={`/p/${p.slug}`} className="relative grid h-44 place-items-center overflow-hidden sm:h-64" aria-label={name}>
         <span
           aria-hidden="true"
           className="absolute inset-0 transition-opacity duration-500"
-          style={{ background: "radial-gradient(circle at var(--gx,50%) var(--gy,62%), #3A2E25, #17130F 70%)" }}
+          style={{ background: "radial-gradient(circle at var(--gx,50%) var(--gy,62%), var(--stage1), var(--color-coal-2) 70%)" }}
         />
-        <span aria-hidden="true" className="orbit absolute h-[300px] w-[300px] rounded-full border border-dashed border-[#2E2721] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+        <span aria-hidden="true" className="orbit absolute h-[300px] w-[300px] rounded-full border border-dashed border-[var(--orbit-2)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
         {p.tag && <span className="absolute start-3 top-3 z-10 rounded-full bg-gold px-2.5 py-1 text-[11px] font-bold text-ink sm:start-4 sm:top-4 sm:text-xs">{p.tag}</span>}
         {out && <span className="absolute end-3 top-3 z-10 rounded-full border border-line-2 bg-ink/80 px-2.5 py-1 text-[11px] text-sand sm:end-4 sm:top-4">{T("outOfStock")}</span>}
         <ProductVisual name={name} image={p.image_url} seed={p.id} label={p.name_en?.split(" ")[0] || p.brand?.name} />

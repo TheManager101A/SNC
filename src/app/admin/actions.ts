@@ -63,6 +63,8 @@ export async function saveProduct(_: unknown, f: FormData): Promise<{ error?: st
       name_ar: name,
       name_en: str(f, "name_en"),
       name_ru: str(f, "name_ru"),
+      name_he: str(f, "name_he"),
+      description_he: str(f, "description_he"),
       description_en: str(f, "description_en"),
       description_ru: str(f, "description_ru"),
       brand_id: str(f, "brand_id"),

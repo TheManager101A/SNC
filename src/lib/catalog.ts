@@ -10,6 +10,7 @@ export type Product = {
   name_ar: string;
   name_en: string | null;
   name_ru: string | null;
+  name_he?: string | null;
   description: string | null;
   description_en: string | null;
   description_ru: string | null;
@@ -25,13 +26,13 @@ export type Product = {
   department_id: string | null;
   section_id: string | null;
   brand: { name: string; slug: string } | null;
-  department: { slug: string; name_ar: string; name_en: string; name_ru: string | null } | null;
+  department: { slug: string; name_ar: string; name_en: string; name_ru: string | null; name_he?: string | null } | null;
   section: { name_ar: string; name_en: string | null; name_ru: string | null } | null;
 };
 export type Banner = { id: string; kicker: string | null; title: string; title_en: string | null; title_ru: string | null; subtitle: string | null; subtitle_en: string | null; subtitle_ru: string | null; image_url: string | null; link: string | null };
 
 const PRODUCT_COLS =
-  "id, slug, name_ar, name_en, name_ru, description, description_en, description_ru, size_label, price, compare_price, stock, image_url, images, tag, featured, brand_id, department_id, section_id, brand:sn_brands(name, slug), department:sn_departments(slug, name_ar, name_en, name_ru), section:sn_sections(name_ar, name_en, name_ru)";
+  "id, slug, name_ar, name_en, name_ru, name_he, description, description_en, description_ru, description_he, size_label, price, compare_price, stock, image_url, images, tag, featured, brand_id, department_id, section_id, brand:sn_brands(name, slug), department:sn_departments(slug, name_ar, name_en, name_ru, name_he), section:sn_sections(name_ar, name_en, name_ru, name_he)";
 
 const db = () => createPublicClient();
 
@@ -56,12 +57,12 @@ export const getSections = cache(async (departmentId: string): Promise<Section[]
 });
 
 export const getBrands = cache(async (): Promise<Brand[]> => {
-  const { data } = await db().from("sn_brands").select("id, slug, name, name_ar, description, description_en, description_ru, logo_url, cover_url").eq("active", true).order("sort").order("name");
+  const { data } = await db().from("sn_brands").select("id, slug, name, name_ar, description, description_en, description_ru, description_he, logo_url, cover_url").eq("active", true).order("sort").order("name");
   return (data ?? []) as Brand[];
 });
 
 export const getBrand = cache(async (slug: string) => {
-  const { data } = await db().from("sn_brands").select("id, slug, name, name_ar, description, description_en, description_ru, logo_url, cover_url").eq("slug", slug).eq("active", true).maybeSingle();
+  const { data } = await db().from("sn_brands").select("id, slug, name, name_ar, description, description_en, description_ru, description_he, logo_url, cover_url").eq("slug", slug).eq("active", true).maybeSingle();
   return data as Brand | null;
 });
 

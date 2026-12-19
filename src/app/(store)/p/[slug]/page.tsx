@@ -37,9 +37,9 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
       </nav>
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 2xl:grid-cols-[1fr_1.1fr]">
         <div>
-          <div className="group rise relative grid aspect-square place-items-center overflow-hidden rounded-[34px] border border-line bg-[radial-gradient(circle_at_50%_60%,#3A2E25,#14110F_72%)]">
-            <span aria-hidden="true" className="orbit absolute h-[85%] w-[85%] rounded-full border border-dashed border-[#4A3F33]" />
-            <span aria-hidden="true" className="orbit-rev absolute h-[65%] w-[65%] rounded-full border border-[#2E2721]" />
+          <div className="group rise relative grid aspect-square place-items-center overflow-hidden rounded-[34px] border border-line bg-[radial-gradient(circle_at_50%_60%,var(--stage1),var(--color-coal)_72%)]">
+            <span aria-hidden="true" className="orbit absolute h-[85%] w-[85%] rounded-full border border-dashed border-[var(--orbit)]" />
+            <span aria-hidden="true" className="orbit-rev absolute h-[65%] w-[65%] rounded-full border border-[var(--orbit-2)]" />
             {!shown && <Monogram className="absolute w-40 opacity-[.07]" label="" />}
             <ProductVisual name={name} image={shown} seed={p.id} label={p.name_en?.split(" ")[0] || p.brand?.name} scale={1.8} />
             {p.tag && <span className="absolute start-6 top-6 rounded-full bg-gold px-4 py-1.5 text-sm font-bold text-ink">{p.tag}</span>}

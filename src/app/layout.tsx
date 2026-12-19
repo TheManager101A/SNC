@@ -8,11 +8,14 @@ import "@fontsource/el-messiri/700.css";
 import "@fontsource/cormorant-garamond/400.css";
 import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/heebo/400.css";
+import "@fontsource/heebo/500.css";
+import "@fontsource/heebo/700.css";
 import "./globals.css";
 import { LangProvider } from "@/components/LangProvider";
 import { RevealObserver } from "@/components/RevealObserver";
 import { dirOf } from "@/lib/i18n";
-import { getLang } from "@/lib/lang-server";
+import { getLang, getTheme } from "@/lib/lang-server";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://star-nation-cosmetics-the-manager-101-a.vercel.app"),
@@ -25,9 +28,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#0E0C0B", width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const lang = await getLang();
+  const [lang, theme] = await Promise.all([getLang(), getTheme()]);
   return (
-    <html lang={lang} dir={dirOf(lang)}>
+    <html lang={lang} dir={dirOf(lang)} data-theme={theme}>
       <body className="min-h-screen antialiased">
         <LangProvider lang={lang}>
           <RevealObserver />

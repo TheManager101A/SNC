@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { cart, useCart } from "@/lib/cart";
 import { LANGS, type TKey } from "@/lib/i18n";
 import { useLang, useSetLang } from "./LangProvider";
+import { SocialLinks, type Socials } from "./Social";
+import { ThemeToggle } from "./ThemeToggle";
 
 const NAV: { href: string; k: TKey }[] = [
   { href: "/", k: "home" },
@@ -25,7 +27,7 @@ function LangSwitch() {
     <div className="flex h-11 items-center rounded-full border border-line-2 p-1" role="group" aria-label={T("language")}>
       {LANGS.map((l) => (
         <button key={l.k} onClick={() => set(l.k)} aria-pressed={lang === l.k} title={l.label} className={`h-9 min-w-9 rounded-full px-2 text-xs font-bold uppercase transition-colors ${lang === l.k ? "bg-gold text-ink" : "text-sand hover:text-cream"}`}>
-          {l.k === "ar" ? "ع" : l.k}
+          {l.k === "ar" ? "ع" : l.k === "he" ? "עב" : l.k}
         </button>
       ))}
     </div>
@@ -34,7 +36,7 @@ function LangSwitch() {
 
 const icon = "grid h-11 w-11 place-items-center rounded-full border border-line-2 text-cream transition-colors hover:border-gold hover:text-gold";
 
-export function Header() {
+export function Header({ socials }: { socials: Socials }) {
   const path = usePathname();
   const { T } = useLang();
   const ticker = [T("tick1"), T("tick2"), T("tick3"), T("tick4")];
@@ -75,7 +77,8 @@ export function Header() {
       >
         <div className={`mx-auto flex max-w-none items-center gap-6 px-5 transition-all duration-500 md:px-10 ${scrolled ? "py-3" : "py-5"}`}>
           <Link href="/" aria-label="Star Nation Cosmetics — الرئيسية" className="shrink-0">
-            <img src="/logo-cream.png" alt="Star Nation Cosmetics" className={`w-auto transition-all duration-500 ${scrolled ? "h-10" : "h-14"}`} />
+            <img src="/logo-cream.png" alt="Star Nation Cosmetics" className={`logo-night w-auto transition-all duration-500 ${scrolled ? "h-10" : "h-14"}`} />
+            <img src="/logo-dark.png" alt="Star Nation Cosmetics" className={`logo-day w-auto transition-all duration-500 ${scrolled ? "h-10" : "h-14"}`} />
           </Link>
           <nav className="hidden flex-1 flex-wrap gap-x-6 gap-y-2 text-[15px] xl:flex" aria-label={T("menu")}>
             {NAV.map((n) => (
@@ -90,7 +93,9 @@ export function Header() {
             ))}
           </nav>
           <div className="ms-auto flex items-center gap-2.5 xl:ms-0">
+            <SocialLinks s={socials} size="sm" className="hidden 2xl:flex" />
             <div className="hidden sm:block"><LangSwitch /></div>
+            <ThemeToggle />
             <button aria-label={T("search")} className={icon} onClick={() => setSearch((s) => !s)}>
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
             </button>
@@ -133,7 +138,7 @@ export function Header() {
         )}
         {menu && (
           <nav className="border-t border-line bg-ink/95 px-5 pb-6 pt-2 backdrop-blur-xl xl:hidden" aria-label={T("menu")}>
-            <div className="flex items-center justify-between gap-3 border-b border-line py-3 sm:hidden"><LangSwitch /><Link href="/account" className="text-gold">{T("account")}</Link></div>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-3"><div className="sm:hidden"><LangSwitch /></div><SocialLinks s={socials} size="sm" /><Link href="/account" className="text-gold">{T("account")}</Link></div>
             {NAV.map((n, i) => (
               <Link key={n.href} href={n.href} className="rise flex h-12 items-center border-b border-line text-lg text-cream" style={{ animationDelay: `${i * 40}ms` }}>
                 {T(n.k)}

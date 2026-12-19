@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AboutPage() {
   const [s, brands, { lang: l, T }] = await Promise.all([getSettings(), getBrands(), getT()]);
-  const lead = (l === "en" ? s.about_en : l === "ru" ? s.about_ru : s.about) || s.about || "";
+  const lead = (l === "en" ? s.about_en : l === "ru" ? s.about_ru : l === "he" ? s.about_he || s.about_en : s.about) || s.about || "";
   return (
     <>
       <InfoHero eyebrow="ABOUT US" title="Star Nation Cosmetics" lead={lead} />
@@ -21,7 +21,7 @@ export default async function AboutPage() {
           </div>
         </div>
       )}
-      <ContactCta text={tri(l, { ar: "يسعدنا تواصلك معنا", en: "We'd love to hear from you", ru: "Будем рады вашему звонку" })} />
+      <ContactCta text={tri(l, { ar: "يسعدنا تواصلك معنا", en: "We'd love to hear from you", ru: "Будем рады вашему звонку", he: "נשמח לשמוע מכם" })} />
     </>
   );
 }

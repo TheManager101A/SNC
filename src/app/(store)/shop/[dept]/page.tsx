@@ -30,7 +30,7 @@ export default async function DeptPage({ params, searchParams }: { params: Promi
     <div className="mx-auto max-w-none px-4 pb-24 pt-10 sm:px-6 lg:px-10 2xl:px-16">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-6 sm:mb-10">
         <div>
-          <p className="eyebrow rise mb-2.5" style={{ color: d.accent }}>{d.name_en.toUpperCase()}</p>
+          <p className="door-accent eyebrow rise mb-2.5" style={{ color: d.accent }}>{d.name_en.toUpperCase()}</p>
           <h1 className="rise font-display text-4xl font-semibold sm:text-5xl md:text-[56px]" style={{ animationDelay: ".1s" }}>{T("pickBrand")}</h1>
           <p className="rise mt-3 text-sand" style={{ animationDelay: ".2s" }}>{T("brandsIn")} {dn}</p>
         </div>
@@ -58,12 +58,12 @@ export default async function DeptPage({ params, searchParams }: { params: Promi
             <Link
               key={b.id}
               href={`/shop/${d.slug}/${b.slug}${qs}`}
-              className="group rise relative grid h-[220px] place-items-center overflow-hidden rounded-[28px] border border-line bg-coal text-center transition-all duration-500 hover:-translate-y-2 hover:border-gold/60 sm:h-[260px]"
+              className="card-lift group rise relative grid h-[220px] place-items-center overflow-hidden rounded-[28px] border border-line bg-coal text-center transition-all duration-500 hover:-translate-y-2 hover:border-gold/60 sm:h-[260px]"
               style={{ animationDelay: `${k * 80}ms` }}
             >
               {b.cover_url && <img src={b.cover_url} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25 transition-all duration-700 group-hover:scale-105 group-hover:opacity-40" />}
-              <span aria-hidden="true" className="orbit absolute -bottom-24 -start-16 h-56 w-56 rounded-full border border-dashed border-[#4A3F33]" />
-              <span aria-hidden="true" className="orbit-rev absolute -end-10 -top-10 h-32 w-32 rounded-full border border-[#2E2721]" />
+              <span aria-hidden="true" className="orbit absolute -bottom-24 -start-16 h-56 w-56 rounded-full border border-dashed border-[var(--orbit)]" />
+              <span aria-hidden="true" className="orbit-rev absolute -end-10 -top-10 h-32 w-32 rounded-full border border-[var(--orbit-2)]" />
               <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(201,169,110,.18),transparent_60%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               <span className="absolute end-6 top-5 text-[13px] text-mute">{b.count} {T("productsCount")}</span>
               <div className="relative px-6">

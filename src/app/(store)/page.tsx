@@ -17,7 +17,7 @@ const BOXES: { href: string; t: TKey; d: TKey; i: React.ReactNode; gold?: boolea
   { href: "/offers", t: "boxOffers", d: "boxOffersD", i: <><rect x="3" y="7" width="18" height="12" rx="2" /><path d="M3 11h18M8 7V5h8v2" /></>, gold: true },
 ];
 
-const BG = ["linear-gradient(160deg,#3A2E25,#17130F)", "linear-gradient(160deg,#2B2622,#121010)", "linear-gradient(160deg,#4A2A30,#1A1012)", "linear-gradient(160deg,#2E2A26,#121010)", "linear-gradient(160deg,#283035,#0F1214)", "linear-gradient(160deg,#35302A,#13110F)"];
+const BG = ["var(--door-1)", "var(--door-2)", "var(--door-3)", "var(--door-4)", "var(--door-5)", "var(--door-6)"];
 
 export default async function Home() {
   const [{ lang, T }, banners, depts, brands, featured, count] = await Promise.all([getT(), getBanners(), getDepartments(), getBrands(), getProducts({ featured: true, limit: 12 }), getProductCount()]);
@@ -43,10 +43,10 @@ export default async function Home() {
             <Link
               key={d.id}
               href={`/shop/${d.slug}`}
-              className="dept-door group relative flex h-[240px] min-w-0 flex-col justify-end overflow-hidden rounded-[24px] border border-transparent p-5 hover:border-[#4A3F33] sm:h-[300px] sm:rounded-[28px] sm:p-7 lg:h-auto lg:flex-1"
+              className="dept-door group relative flex h-[240px] min-w-0 flex-col justify-end overflow-hidden rounded-[24px] border border-transparent p-5 card-lift hover:border-[var(--orbit)] sm:h-[300px] sm:rounded-[28px] sm:p-7 lg:h-auto lg:flex-1"
               style={{ background: BG[k % BG.length] }}
             >
-              <span className="absolute start-5 top-5 truncate font-serif text-xs tracking-[.2em] sm:start-7 sm:top-6 sm:text-[15px]" style={{ color: d.accent }}>{d.name_en.toUpperCase()}</span>
+              <span className="door-accent absolute start-5 top-5 truncate font-serif text-xs tracking-[.2em] sm:start-7 sm:top-6 sm:text-[15px]" style={{ color: d.accent }}>{d.name_en.toUpperCase()}</span>
               <span className="absolute end-5 top-5 font-serif text-lg text-mute sm:end-7 sm:top-6">0{k + 1}</span>
               <DeptArt slug={d.slug} />
               <h3 className="relative font-display text-lg font-semibold sm:text-2xl">{pick(d, "name", lang)}</h3>
@@ -56,7 +56,7 @@ export default async function Home() {
               </span>
             </Link>
           ))}
-          <Link href="/services" className="dept-door group relative flex h-[240px] min-w-0 flex-col justify-end overflow-hidden rounded-[24px] bg-gold p-5 text-ink sm:h-[300px] sm:rounded-[28px] sm:p-7 lg:h-auto lg:flex-1">
+          <Link data-theme="dark" href="/services" className="dept-door group relative flex h-[240px] min-w-0 flex-col justify-end overflow-hidden rounded-[24px] bg-gold p-5 text-ink sm:h-[300px] sm:rounded-[28px] sm:p-7 lg:h-auto lg:flex-1">
             <span className="absolute start-5 top-5 font-serif text-xs tracking-[.2em] sm:start-7 sm:top-6 sm:text-[15px]">SERVICES</span>
             <DeptArt slug="services" />
             <h3 className="relative font-display text-lg font-semibold sm:text-2xl">{T("services")}</h3>
@@ -66,7 +66,7 @@ export default async function Home() {
       </section>
 
       {marquee.length > 0 && (
-        <section className="overflow-hidden border-y border-[#241F1B] py-8 sm:py-9" aria-label={T("brands")}>
+        <section className="overflow-hidden border-y border-[var(--line-soft)] py-8 sm:py-9" aria-label={T("brands")}>
           <div className="marq flex w-max gap-16 whitespace-nowrap px-10 font-serif text-3xl tracking-[.12em] text-taupe sm:gap-[90px] sm:text-[40px]">
             {Array.from({ length: 8 }).flatMap((_, r) =>
               marquee.map((b) => (
@@ -92,7 +92,7 @@ export default async function Home() {
       )}
 
       <section className="mx-auto max-w-none px-4 pb-24 sm:px-6 lg:px-10 2xl:px-16">
-        <div className="reveal relative grid items-center gap-10 overflow-hidden rounded-[28px] bg-[linear-gradient(120deg,#C9A96E,#E6CFA0_55%,#B08F57)] p-7 text-ink sm:rounded-[36px] md:p-16 lg:grid-cols-[1fr_1.3fr]">
+        <div data-theme="dark" className="reveal relative grid items-center gap-10 overflow-hidden rounded-[28px] bg-[linear-gradient(120deg,#C9A96E,#E6CFA0_55%,#B08F57)] p-7 text-ink sm:rounded-[36px] md:p-16 lg:grid-cols-[1fr_1.3fr]">
           <div aria-hidden="true" className="orbit absolute -end-24 -top-24 h-80 w-80 rounded-full border border-dashed border-ink/20" />
           <div className="relative">
             <p className="mb-3 font-serif text-[15px] tracking-[.32em]">{T("proKicker")}</p>
@@ -120,6 +120,7 @@ export default async function Home() {
             <Link
               key={b.href}
               href={b.href}
+              data-theme={b.gold ? "dark" : undefined}
               className={`reveal shine group flex min-h-[190px] flex-col justify-between rounded-3xl border p-5 transition-all duration-500 hover:-translate-y-1.5 sm:min-h-[220px] sm:p-7 ${b.gold ? "col-span-2 border-gold bg-gold text-ink lg:col-span-1" : "border-line hover:border-gold/50"}`}
               style={{ transitionDelay: `${k * 60}ms` }}
             >

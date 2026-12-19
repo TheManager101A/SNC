@@ -7,6 +7,8 @@ export const getLang = cache(async (): Promise<Lang> => {
   return isLang(v) ? v : "ar";
 });
 
+export const getTheme = cache(async (): Promise<"dark" | "light"> => ((await cookies()).get("theme")?.value === "light" ? "light" : "dark"));
+
 export async function getT() {
   const lang = await getLang();
   return { lang, T: (k: TKey) => tr(lang, k) };

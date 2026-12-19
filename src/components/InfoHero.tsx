@@ -4,7 +4,7 @@ export function InfoHero({ eyebrow, title, lead }: { eyebrow: string; title: str
   return (
     <section className="relative overflow-hidden border-b border-line">
       <div aria-hidden="true" className="absolute -end-24 top-1/2 grid h-[420px] w-[420px] -translate-y-1/2 place-items-center">
-        <div className="orbit absolute inset-0 rounded-full border border-dashed border-[#4A3F33]" />
+        <div className="orbit absolute inset-0 rounded-full border border-dashed border-[var(--orbit)]" />
         <Monogram className="w-40 opacity-30" label="" />
       </div>
       <div className="relative mx-auto max-w-none px-5 py-20 md:px-10">

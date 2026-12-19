@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getDepartments, getSettings } from "@/lib/catalog";
 import { pick } from "@/lib/i18n";
 import { getT } from "@/lib/lang-server";
+import { SocialLinks } from "./Social";
 
 export async function Footer() {
   const [depts, s, { lang, T }] = await Promise.all([getDepartments(), getSettings(), getT()]);
@@ -12,11 +13,13 @@ export async function Footer() {
     { k: "tiktok", t: "TikTok" },
   ].filter((x) => s[x.k]);
   return (
-    <footer className="mt-10 border-t border-line bg-[#080706]">
+    <footer className="mt-10 border-t border-line bg-[var(--deep)]">
       <div className="mx-auto grid max-w-none gap-10 px-5 pb-8 pt-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-10">
         <div>
-          <img src="/logo-cream.png" alt="Star Nation Cosmetics" className="h-24 w-auto" />
+          <img src="/logo-cream.png" alt="Star Nation Cosmetics" className="logo-night h-24 w-auto" />
+          <img src="/logo-dark.png" alt="Star Nation Cosmetics" className="logo-day h-24 w-auto" />
           <p className="mt-5 max-w-xs leading-8 text-mute">{T("footerAbout")}</p>
+          <SocialLinks s={{ instagram: s.instagram, facebook: s.facebook, tiktok: s.tiktok }} className="mt-6" />
         </div>
         <div>
           <h2 className="mb-4 font-medium text-gold">{T("shop")}</h2>
@@ -49,7 +52,7 @@ export async function Footer() {
           </ul>
         </div>
       </div>
-      <div className="mx-auto flex max-w-none flex-wrap justify-between gap-3 border-t border-[#1A1613] px-5 py-6 text-[13px] text-taupe md:px-10">
+      <div className="mx-auto flex max-w-none flex-wrap justify-between gap-3 border-t border-[var(--line-soft)] px-5 py-6 text-[13px] text-taupe md:px-10">
         <span>© {new Date().getFullYear()} Star Nation Cosmetics</span>
         <a href="https://themanager101.com/ar#top" target="_blank" rel="noreferrer" className="hover:text-gold">Designed &amp; built by The Manager</a>
       </div>

@@ -65,7 +65,7 @@ export default function CheckoutPage() {
       <p className="eyebrow mb-2.5">CHECKOUT</p>
       <h1 className="mb-10 font-display text-4xl font-semibold sm:text-5xl">{T("checkoutTitle")}</h1>
       <div className="grid items-start gap-8 lg:grid-cols-[1.3fr_1fr]">
-        <form onSubmit={submit} className="grid gap-4 rounded-[28px] border border-[#241F1B] bg-coal p-7">
+        <form onSubmit={submit} className="grid gap-4 rounded-[28px] border border-[var(--line-soft)] bg-coal p-7">
           <h2 className="font-display text-2xl">{T("deliveryDetails")}</h2>
           <label className="text-sm text-sand">{T("fullName")} *<input name="name" required autoComplete="name" className="field mt-1.5" /></label>
           <label className="text-sm text-sand">{T("phone")} *<input name="phone" required inputMode="tel" autoComplete="tel" dir="ltr" className="field mt-1.5 text-start" /></label>
@@ -78,10 +78,10 @@ export default function CheckoutPage() {
           <label className="text-sm text-sand">{T("fullAddress")}<input name="address" autoComplete="street-address" className="field mt-1.5" /></label>
           <label className="text-sm text-sand">{T("notes")}<textarea name="notes" rows={3} className="field mt-1.5" /></label>
           <div className="rounded-2xl border border-gold/30 bg-gold/5 p-4 text-sm text-sand">{T("payment")} <b className="text-cream">{T("cod")}</b></div>
-          {err && <p role="alert" className="text-sm text-[#E8A0A0]">{err}</p>}
+          {err && <p role="alert" className="text-sm text-[var(--err)]">{err}</p>}
           <button disabled={busy} className="btn-gold shine h-14 text-base">{busy ? T("sending") : T("confirmOrder")}</button>
         </form>
-        <aside className="rounded-[28px] border border-[#241F1B] bg-coal p-7">
+        <aside className="rounded-[28px] border border-[var(--line-soft)] bg-coal p-7">
           <h2 className="mb-4 font-display text-2xl">{T("yourOrder")}</h2>
           {items.map((i) => (
             <div key={i.productId} className="flex justify-between gap-3 border-b border-line py-3 text-sm">

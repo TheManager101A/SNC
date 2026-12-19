@@ -50,7 +50,7 @@ export function Hero({ slides, stats }: { slides: Slide[]; stats: { n: string; t
       )}
       <div aria-hidden="true" className="pointer-events-none absolute -end-40 top-20 h-[520px] w-[520px] rounded-full bg-gold/10 blur-[120px]" />
 
-      <div className="relative mx-auto grid min-h-[640px] max-w-none items-center gap-10 px-5 pb-20 pt-8 md:px-10 lg:grid-cols-[1.05fr_1fr] 2xl:min-h-[760px]">
+      <div className="relative mx-auto grid min-h-[640px] max-w-none grid-cols-[minmax(0,1fr)] items-center gap-10 px-5 pb-20 pt-8 md:px-10 lg:grid-cols-[1.05fr_1fr] 2xl:min-h-[760px]">
         <div key={i} className="relative z-10">
           <p className="rise eyebrow mb-5 text-lg">{s.kicker}</p>
           <h1 className="rise font-display text-[40px] font-semibold leading-[1.12] sm:text-6xl lg:text-[68px] 2xl:text-[84px]" style={{ animationDelay: ".15s" }}>
@@ -80,7 +80,7 @@ export function Hero({ slides, stats }: { slides: Slide[]; stats: { n: string; t
         </div>
 
         {/* logo stage */}
-        <div className="relative order-first grid place-items-center overflow-x-clip lg:order-none lg:h-[600px] lg:overflow-visible" aria-hidden="true">
+        <div className="relative order-first grid w-full min-w-0 place-items-center overflow-x-clip lg:order-none lg:h-[600px] lg:overflow-visible" aria-hidden="true">
           <div className="relative -my-[135px] grid h-[600px] w-[600px] shrink-0 scale-[.55] place-items-center sm:-my-[90px] sm:scale-[.7] lg:my-0 lg:scale-100">
           <div className="absolute h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,#2A221B_0%,#14110F_55%,transparent_72%)]" />
           <div className="orbit absolute h-[520px] w-[520px] rounded-full border border-dashed border-[#4A3F33]">

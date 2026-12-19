@@ -155,3 +155,5 @@ textarea.field { height: auto; padding: .75rem 1rem; }
 @keyframes sn-marq-ltr { to { transform: translateX(-50%) } }
 [dir="ltr"] .marq { animation-name: sn-marq-ltr; }
 [dir="ltr"] .progress { transform-origin: left; }
+
+.no-motion *,.no-motion *::before,.no-motion *::after{transition:none!important}

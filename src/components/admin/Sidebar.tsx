@@ -1,0 +1,51 @@
+"use client";
+/* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+
+const NAV = [
+  { href: "/admin", t: "الرئيسية" },
+  { href: "/admin/quotes", t: "طلبات عروض الأسعار", badge: "quotes" },
+  { href: "/admin/orders", t: "الطلبات", badge: "orders" },
+  { href: "/admin/products", t: "المنتجات" },
+  { href: "/admin/brands", t: "الماركات" },
+  { href: "/admin/departments", t: "الأقسام" },
+  { href: "/admin/banners", t: "البنرات" },
+  { href: "/admin/customers", t: "التجّار والعملاء" },
+  { href: "/admin/settings", t: "الإعدادات" },
+] as const;
+
+export function Sidebar({ badges, email }: { badges: { quotes: number; orders: number }; email: string }) {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const active = (h: string) => (h === "/admin" ? path === "/admin" : path.startsWith(h));
+  return (
+    <aside className="bg-ink text-cream lg:sticky lg:top-0 lg:h-screen lg:w-[270px] lg:shrink-0 lg:overflow-y-auto">
+      <div className="flex items-center justify-between p-5 lg:block lg:p-6">
+        <Link href="/admin"><img src="/logo-cream.png" alt="Star Nation Cosmetics" className="h-12 w-auto lg:h-16" /></Link>
+        <button className="grid h-11 w-11 place-items-center rounded-full border border-line-2 lg:hidden" aria-label="القائمة" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </div>
+      <nav className={`${open ? "grid" : "hidden"} gap-1 px-4 pb-6 lg:grid`} aria-label="الإدارة">
+        {NAV.map((n) => {
+          const b = "badge" in n ? badges[n.badge] : 0;
+          return (
+            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className={`flex h-12 items-center justify-between rounded-2xl px-4 text-[15px] transition-colors ${active(n.href) ? "bg-gold font-bold text-ink" : "text-sand hover:bg-[#1F1A16]"}`}>
+              <span>{n.t}</span>
+              {b > 0 && <span className={`grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-xs font-bold ${active(n.href) ? "bg-ink text-gold" : "bg-gold text-ink"}`}>{b}</span>}
+            </Link>
+          );
+        })}
+        <div className="mt-6 border-t border-line pt-5 text-sm text-mute">
+          <p className="truncate" dir="ltr">{email}</p>
+          <div className="mt-3 flex gap-4">
+            <Link href="/" className="text-gold hover:text-gold-2">عرض المتجر ↗</Link>
+            <Link href="/account" className="hover:text-cream">حسابي</Link>
+          </div>
+        </div>
+      </nav>
+    </aside>
+  );
+}

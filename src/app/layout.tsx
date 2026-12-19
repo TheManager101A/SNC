@@ -12,7 +12,7 @@ import "./globals.css";
 import { RevealObserver } from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://snc-star-nation.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://star-nation-cosmetics-the-manager-101-a.vercel.app"),
   title: { default: "Star Nation Cosmetics | ستار نيشن كوزمتكس", template: "%s | Star Nation Cosmetics" },
   description: "عناية احترافية بالبشرة والشعر والأظافر، أجهزة تجميل ومستلزمات صالونات من ماركات عالمية — للأفراد بأسعار المتجر وللتجّار بعروض أسعار جملة.",
   applicationName: "Star Nation Cosmetics",

@@ -74,7 +74,7 @@ export function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
         <span aria-hidden="true" className="orbit absolute h-[300px] w-[300px] rounded-full border border-dashed border-[#2E2721] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
         {p.tag && <span className="absolute right-4 top-4 z-10 rounded-full bg-gold px-3 py-1 text-xs font-bold text-ink">{p.tag}</span>}
         {out && <span className="absolute left-4 top-4 z-10 rounded-full border border-line-2 bg-ink/80 px-3 py-1 text-xs text-sand">نفد المخزون</span>}
-        <ProductVisual name={p.name_ar} image={p.image_url} seed={p.id} label={p.name_en ?? p.brand?.name} />
+        <ProductVisual name={p.name_ar} image={p.image_url} seed={p.id} label={p.name_en?.split(" ")[0] || p.brand?.name} />
       </Link>
       <div className="flex flex-1 flex-col p-5">
         <div className="font-serif text-xs tracking-[.2em] text-mute">

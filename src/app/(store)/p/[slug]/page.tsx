@@ -36,7 +36,7 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
             <span aria-hidden="true" className="orbit absolute h-[85%] w-[85%] rounded-full border border-dashed border-[#4A3F33]" />
             <span aria-hidden="true" className="orbit-rev absolute h-[65%] w-[65%] rounded-full border border-[#2E2721]" />
             {!shown && <Monogram className="absolute w-40 opacity-[.07]" label="" />}
-            <ProductVisual name={p.name_ar} image={shown} seed={p.id} label={p.name_en ?? p.brand?.name} scale={1.8} />
+            <ProductVisual name={p.name_ar} image={shown} seed={p.id} label={p.name_en?.split(" ")[0] || p.brand?.name} scale={1.8} />
             {p.tag && <span className="absolute right-6 top-6 rounded-full bg-gold px-4 py-1.5 text-sm font-bold text-ink">{p.tag}</span>}
           </div>
           {gallery.length > 1 && (

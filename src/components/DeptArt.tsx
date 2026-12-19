@@ -1,6 +1,6 @@
 /** Small drawn still-life for each department (no photos needed). */
 export function DeptArt({ slug }: { slug: string }) {
-  const c = "absolute left-1/2 -translate-x-1/2 origin-top transition-transform duration-700 max-sm:scale-[.7] group-hover:-translate-y-3 group-hover:scale-105";
+  const c = "absolute left-1/2 -translate-x-1/2 origin-top transition-transform duration-700 max-sm:!top-11 max-sm:scale-[.55] group-hover:-translate-y-3 group-hover:scale-105";
   switch (slug) {
     case "skin":
       return <div aria-hidden="true" className={`${c} top-24 h-[170px] w-[84px] rounded-2xl bg-[linear-gradient(100deg,#E9DCC6,#FFFFFF_45%,#CDBFA6)] shadow-[0_30px_60px_-20px_rgba(0,0,0,.8)]`} />;

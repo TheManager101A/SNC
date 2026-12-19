@@ -16,7 +16,7 @@ export function DeptArt({ slug }: { slug: string }) {
       );
     case "lashes":
       return (
-        <svg aria-hidden="true" className={`${c} top-28`} width="150" height="90" viewBox="0 0 150 90" fill="none" stroke="#E6CFA0" strokeWidth="2" strokeLinecap="round">
+        <svg aria-hidden="true" className={`${c} top-28`} width="150" height="90" viewBox="0 0 150 90" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" color="var(--color-gold-2)">
           <path d="M10 60 Q75 10 140 60" />
           {Array.from({ length: 11 }).map((_, k) => {
             const x = 18 + k * 11.4;

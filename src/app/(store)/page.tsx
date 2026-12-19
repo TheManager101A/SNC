@@ -46,7 +46,7 @@ export default async function Home() {
               className="dept-door group relative flex h-[240px] min-w-0 flex-col justify-end overflow-hidden rounded-[24px] border border-transparent p-5 card-lift hover:border-[var(--orbit)] sm:h-[300px] sm:rounded-[28px] sm:p-7 lg:h-auto lg:flex-1"
               style={{ background: BG[k % BG.length] }}
             >
-              <span className="door-accent absolute start-5 top-5 truncate font-serif text-xs tracking-[.2em] sm:start-7 sm:top-6 sm:text-[15px]" style={{ color: d.accent }}>{d.name_en.toUpperCase()}</span>
+              <span className="door-accent absolute start-5 top-5 max-w-[calc(100%-4.5rem)] truncate font-serif text-xs tracking-[.2em] sm:start-7 sm:top-6 sm:text-[15px]" style={{ color: d.accent }}>{d.name_en.toUpperCase()}</span>
               <span className="absolute end-5 top-5 font-serif text-lg text-mute sm:end-7 sm:top-6">0{k + 1}</span>
               <DeptArt slug={d.slug} />
               <h3 className="relative font-display text-lg font-semibold sm:text-2xl">{pick(d, "name", lang)}</h3>

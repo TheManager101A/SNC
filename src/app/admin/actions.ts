@@ -273,3 +273,59 @@ export async function addAdmin(f: FormData) {
   if (email) await db.from("sn_admins").insert({ email: email.toLowerCase(), full_name: str(f, "full_name") });
   revalidatePath("/admin/settings");
 }
+
+/* ───────── offers ───────── */
+export async function saveOffer(_: unknown, f: FormData): Promise<{ error?: string; ok?: boolean }> {
+  const db = await ctx();
+  const id = str(f, "id");
+  try {
+    const title = str(f, "title");
+    const percent = num(f, "percent");
+    const scope = String(f.get("scope") ?? "products");
+    if (!title) return { error: "اسم العرض مطلوب" };
+    if (!percent || percent <= 0 || percent > 90) return { error: "نسبة الخصم بين 1% و 90%" };
+    if (!["products", "brand", "department"].includes(scope)) return { error: "نوع العرض غير صحيح" };
+    const brand_id = scope === "brand" ? str(f, "brand_id") : null;
+    const department_id = scope === "department" ? str(f, "department_id") : null;
+    const products = scope === "products" ? f.getAll("product_ids").map(String).filter(Boolean) : [];
+    if (scope === "brand" && !brand_id) return { error: "اختر الماركة" };
+    if (scope === "department" && !department_id) return { error: "اختر القسم" };
+    if (scope === "products" && products.length === 0) return { error: "اختر منتجاً واحداً على الأقل" };
+    const day = (k: string) => { const v = str(f, k); return v ? new Date(`${v}T00:00:00+02:00`).toISOString() : null; };
+    const starts_at = day("starts_at");
+    const endDay = str(f, "ends_at");
+    const ends_at = endDay ? new Date(`${endDay}T23:59:59+02:00`).toISOString() : null;
+    if (starts_at && ends_at && ends_at <= starts_at) return { error: "تاريخ النهاية قبل البداية" };
+    const row = { title, title_en: str(f, "title_en"), percent, scope, brand_id, department_id, starts_at, ends_at, active: f.get("active") === "on" };
+    let offerId = id;
+    if (id) {
+      const { error } = await db.from("sn_offers").update(row).eq("id", id);
+      if (error) return { error: error.message };
+    } else {
+      const { data, error } = await db.from("sn_offers").insert(row).select("id").single();
+      if (error) return { error: error.message };
+      offerId = data.id;
+    }
+    await db.from("sn_offer_products").delete().eq("offer_id", offerId!);
+    if (products.length) {
+      const { error } = await db.from("sn_offer_products").insert(products.map((product_id) => ({ offer_id: offerId, product_id })));
+      if (error) return { error: error.message };
+    }
+  } catch (e) {
+    return { error: (e as Error).message };
+  }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function toggleOffer(f: FormData) {
+  const db = await ctx();
+  await db.from("sn_offers").update({ active: f.get("active") === "1" }).eq("id", String(f.get("id")));
+  revalidatePath("/", "layout");
+}
+
+export async function deleteOffer(f: FormData) {
+  const db = await ctx();
+  await db.from("sn_offers").delete().eq("id", String(f.get("id")));
+  revalidatePath("/", "layout");
+}

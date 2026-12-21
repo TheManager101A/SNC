@@ -14,9 +14,9 @@ function Fields({ b }: { b?: B }) {
       <label className={lbl}>سطر صغير فوق العنوان<input name="kicker" defaultValue={b?.kicker ?? ""} placeholder="NEW ARRIVALS" className={inp} /></label>
       <label className={lbl}>العنوان *<input name="title" required defaultValue={b?.title} className={inp} /></label>
       <label className={lbl}>النص<input name="subtitle" defaultValue={b?.subtitle ?? ""} className={inp} /></label>
-      <div className="grid gap-3 sm:grid-cols-[1fr_90px]">
+      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_120px]">
         <label className={lbl}>الرابط<input name="link" defaultValue={b?.link ?? ""} placeholder="/shop/skin" dir="ltr" className={inp} /></label>
-        <label className={lbl}>الترتيب<input name="sort" defaultValue={b?.sort ?? 0} className={inp} /></label>
+        <label className={lbl}>الترتيب<input name="sort" type="number" min={0} defaultValue={b?.sort ?? 0} className={`${inp} text-center`} /></label>
       </div>
       <label className={lbl}>صورة الخلفية<input type="file" name="image" accept="image/*" className="text-sm" /></label>
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="active" defaultChecked={b?.active ?? true} /> ظاهر</label>

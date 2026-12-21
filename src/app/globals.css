@@ -157,3 +157,5 @@ textarea.field { height: auto; padding: .75rem 1rem; }
 [dir="ltr"] .progress { transform-origin: left; }
 
 .no-motion *,.no-motion *::before,.no-motion *::after{transition:none!important}
+@keyframes sale-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.sale-badge{animation:sale-pulse 2.4s ease-in-out infinite;box-shadow:0 6px 18px -6px rgba(179,65,61,.6)}

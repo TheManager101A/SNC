@@ -16,9 +16,9 @@ function Fields({ b }: { b?: B }) {
         <label className={lbl}>الاسم بالعربي<input name="name_ar" defaultValue={b?.name_ar ?? ""} className={inp} /></label>
       </div>
       <label className={lbl}>وصف قصير<input name="description" defaultValue={b?.description ?? ""} className={inp} /></label>
-      <div className="grid gap-3 sm:grid-cols-[1fr_100px]">
+      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_120px]">
         <label className={lbl}>موقع الشركة<input name="website" defaultValue={b?.website ?? ""} dir="ltr" className={inp} /></label>
-        <label className={lbl}>الترتيب<input name="sort" inputMode="numeric" defaultValue={b?.sort ?? 0} className={inp} /></label>
+        <label className={lbl}>الترتيب<input name="sort" type="number" min={0} defaultValue={b?.sort ?? 0} className={`${inp} text-center`} /></label>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <label className={lbl}>الشعار<input type="file" name="logo" accept="image/*" className="text-sm" /></label>

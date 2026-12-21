@@ -11,6 +11,7 @@ const NAV = [
   { href: "/admin/products", t: "المنتجات" },
   { href: "/admin/brands", t: "الماركات" },
   { href: "/admin/departments", t: "الأقسام" },
+  { href: "/admin/offers", t: "العروض والخصومات" },
   { href: "/admin/banners", t: "البنرات" },
   { href: "/admin/customers", t: "التجّار والعملاء" },
   { href: "/admin/settings", t: "الإعدادات" },

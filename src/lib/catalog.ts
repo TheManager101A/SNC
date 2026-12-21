@@ -16,6 +16,8 @@ export type Product = {
   description_ru: string | null;
   size_label: string | null;
   price: number;
+  base_price: number;
+  discount_pct: number;
   compare_price: number | null;
   stock: number;
   image_url: string | null;
@@ -32,7 +34,7 @@ export type Product = {
 export type Banner = { id: string; kicker: string | null; title: string; title_en: string | null; title_ru: string | null; subtitle: string | null; subtitle_en: string | null; subtitle_ru: string | null; image_url: string | null; link: string | null };
 
 const PRODUCT_COLS =
-  "id, slug, name_ar, name_en, name_ru, name_he, description, description_en, description_ru, description_he, size_label, price, compare_price, stock, image_url, images, tag, featured, brand_id, department_id, section_id, brand:sn_brands(name, slug), department:sn_departments(slug, name_ar, name_en, name_ru, name_he), section:sn_sections(name_ar, name_en, name_ru, name_he)";
+  "id, slug, name_ar, name_en, name_ru, name_he, description, description_en, description_ru, description_he, size_label, base_price:price, price:sn_sale_price, discount_pct:sn_discount_pct, compare_price, stock, image_url, images, tag, featured, brand_id, department_id, section_id, brand:sn_brands(name, slug), department:sn_departments(slug, name_ar, name_en, name_ru, name_he), section:sn_sections(name_ar, name_en, name_ru, name_he)";
 
 const db = () => createPublicClient();
 

@@ -60,7 +60,7 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
           {p.name_en && p.name_en !== name && <p className="rise mt-2 font-serif text-xl text-mute" dir="ltr" style={{ animationDelay: ".15s" }}>{p.name_en}</p>}
           <div className="rise mt-7 flex items-baseline gap-4" style={{ animationDelay: ".2s" }}>
             <span className="font-serif text-5xl text-gold">{money(p.price)}</span>
-            {p.compare_price && Number(p.compare_price) > Number(p.price) && <span className="text-xl text-mute line-through">{money(p.compare_price)}</span>}
+            {(() => { const pct = Number(p.discount_pct ?? 0); const was = pct > 0 ? Number(p.base_price) : Number(p.compare_price ?? 0); return was > Number(p.price) ? <><span className="text-xl text-mute line-through">{money(was)}</span>{pct > 0 && <span className="sale-badge self-center rounded-full bg-[#b3413d] px-3 py-1 text-sm font-bold text-white" dir="ltr">-{pct}%</span>}</> : null; })()}
           </div>
           <div className="rise mt-6 flex flex-wrap gap-2 text-sm" style={{ animationDelay: ".25s" }}>
             {p.size_label && <span className="rounded-full border border-line-2 px-4 py-2 text-sand">{T("size")}: {p.size_label}</span>}

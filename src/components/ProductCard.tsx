@@ -61,6 +61,8 @@ export function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
     setTimeout(() => setAdded(false), 1600);
   };
 
+  const pct = Number(p.discount_pct ?? 0);
+  const was = pct > 0 ? Number(p.base_price) : Number(p.compare_price ?? 0);
   const out = p.stock <= 0;
   return (
     <article
@@ -77,6 +79,7 @@ export function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
           style={{ background: "radial-gradient(circle at var(--gx,50%) var(--gy,62%), var(--stage1), var(--color-coal-2) 70%)" }}
         />
         <span aria-hidden="true" className="orbit absolute h-[300px] w-[300px] rounded-full border border-dashed border-[var(--orbit-2)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+        {pct > 0 && <span className="sale-badge absolute end-3 top-3 z-10 rounded-full bg-[#b3413d] px-2.5 py-1 text-[11px] font-bold text-white sm:end-4 sm:top-4 sm:text-xs" dir="ltr">-{pct}%</span>}
         {p.tag && <span className="absolute start-3 top-3 z-10 rounded-full bg-gold px-2.5 py-1 text-[11px] font-bold text-ink sm:start-4 sm:top-4 sm:text-xs">{p.tag}</span>}
         {out && <span className="absolute end-3 top-3 z-10 rounded-full border border-line-2 bg-ink/80 px-2.5 py-1 text-[11px] text-sand sm:end-4 sm:top-4">{T("outOfStock")}</span>}
         <ProductVisual name={name} image={p.image_url} seed={p.id} label={p.name_en?.split(" ")[0] || p.brand?.name} />
@@ -94,9 +97,7 @@ export function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
         <div className="mt-auto flex items-center justify-between gap-2">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
             <span className="font-serif text-xl text-gold sm:text-[25px]">{money(p.price)}</span>
-            {p.compare_price && Number(p.compare_price) > Number(p.price) && (
-              <span className="text-xs text-mute line-through sm:text-sm">{money(p.compare_price)}</span>
-            )}
+            {was > Number(p.price) && <span className="text-xs text-mute line-through sm:text-sm">{money(was)}</span>}
           </div>
           <button
             onClick={add}

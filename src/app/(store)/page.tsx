@@ -17,7 +17,7 @@ const BOXES: { href: string; t: TKey; d: TKey; i: React.ReactNode; gold?: boolea
   { href: "/offers", t: "boxOffers", d: "boxOffersD", i: <><rect x="3" y="7" width="18" height="12" rx="2" /><path d="M3 11h18M8 7V5h8v2" /></>, gold: true },
 ];
 
-const BG = ["var(--door-1)", "var(--door-2)", "var(--door-3)", "var(--door-4)", "var(--door-5)", "var(--door-6)"];
+const BG = ["var(--door-1)", "var(--door-2)", "var(--door-3)", "var(--door-4)", "var(--door-5)", "var(--door-6)", "var(--door-7)"];
 
 export default async function Home() {
   const [{ lang, T }, banners, depts, brands, featured, count] = await Promise.all([getT(), getBanners(), getDepartments(), getBrands(), getProducts({ featured: true, limit: 12 }), getProductCount()]);
@@ -38,12 +38,12 @@ export default async function Home() {
 
       <section className="mx-auto max-w-none px-4 pb-24 pt-10 sm:px-6 lg:px-10 2xl:px-16">
         <SectionHead eyebrow={T("secDept")} title={T("secDeptTitle")} side={T("secDeptSide")} />
-        <div className="dept-row reveal grid grid-cols-2 gap-3 sm:gap-3.5 md:grid-cols-3 lg:flex lg:h-[460px] 2xl:h-[540px]">
+        <div className="dept-row reveal grid grid-cols-2 gap-3 sm:gap-3.5 md:grid-cols-4 xl:flex xl:h-[460px] 2xl:h-[540px]">
           {depts.map((d, k) => (
             <Link
               key={d.id}
               href={`/shop/${d.slug}`}
-              className="dept-door group relative flex h-[240px] min-w-0 flex-col justify-end overflow-hidden rounded-[24px] border border-transparent p-5 card-lift hover:border-[var(--orbit)] sm:h-[300px] sm:rounded-[28px] sm:p-7 lg:h-auto lg:flex-1"
+              className="dept-door group relative flex h-[240px] min-w-0 flex-col justify-end overflow-hidden rounded-[24px] border border-transparent p-5 card-lift hover:border-[var(--orbit)] sm:h-[300px] sm:rounded-[28px] sm:p-7 xl:h-auto xl:flex-1"
               style={{ background: BG[k % BG.length] }}
             >
               <span className="door-accent absolute start-5 top-5 max-w-[calc(100%-4.5rem)] truncate font-serif text-xs tracking-[.2em] sm:start-7 sm:top-6 sm:text-[15px]" style={{ color: d.accent }}>{d.name_en.toUpperCase()}</span>
@@ -56,7 +56,7 @@ export default async function Home() {
               </span>
             </Link>
           ))}
-          <Link data-theme="dark" href="/services" className="dept-door group relative flex h-[240px] min-w-0 flex-col justify-end overflow-hidden rounded-[24px] bg-gold p-5 text-ink sm:h-[300px] sm:rounded-[28px] sm:p-7 lg:h-auto lg:flex-1">
+          <Link data-theme="dark" href="/services" className="dept-door group relative flex h-[240px] min-w-0 flex-col justify-end overflow-hidden rounded-[24px] bg-gold p-5 text-ink sm:h-[300px] sm:rounded-[28px] sm:p-7 xl:h-auto xl:flex-1">
             <span className="absolute start-5 top-5 font-serif text-xs tracking-[.2em] sm:start-7 sm:top-6 sm:text-[15px]">SERVICES</span>
             <DeptArt slug="services" />
             <h3 className="relative font-display text-lg font-semibold sm:text-2xl">{T("services")}</h3>

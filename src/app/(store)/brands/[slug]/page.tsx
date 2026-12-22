@@ -21,11 +21,21 @@ export default async function BrandPage({ params, searchParams }: { params: Prom
   return (
     <div className="mx-auto max-w-none px-5 pb-24 pt-10 md:px-10">
       <p className="eyebrow rise mb-2.5">BRAND</p>
-      <h1 className="rise font-serif text-6xl tracking-[.12em] text-gold" style={{ animationDelay: ".1s" }}>{b.name}</h1>
-      <p className="rise mt-4 max-w-xl text-lg text-sand" style={{ animationDelay: ".2s" }}>{pick(b, "description", lang, "description")} · {total} {T("productsCount")}</p>
+      <h1 className="rise break-words font-serif text-[clamp(40px,7vw,72px)] leading-tight tracking-[.12em] text-gold" style={{ animationDelay: ".1s" }}>{b.name}</h1>
+      <p className="rise mt-4 max-w-xl text-lg text-sand" style={{ animationDelay: ".2s" }}>{[pick(b, "description", lang, "description"), total > 0 ? `${total} ${T("productsCount")}` : T("comingSoon")].filter(Boolean).join(" · ")}</p>
       {depts.length > 0 && (
         <div className="rise mt-7 flex flex-wrap gap-2" style={{ animationDelay: ".25s" }}>
           {depts.map((d) => <Link key={d.id} href={`/shop/${d.slug}/${b.slug}`} className="rounded-full border border-line-2 px-4 py-2 text-sm text-sand hover:border-gold/60">{pick(d, "name", lang)}</Link>)}
+        </div>
+      )}
+      {total === 0 && (
+        <div className="mt-12 grid place-items-center rounded-[30px] border border-dashed border-line-2 px-6 py-20 text-center">
+          <p className="font-display text-2xl">{T("brandSoon")}</p>
+          <p className="mt-3 max-w-md text-mute">{T("brandSoonD")}</p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Link href="/contact" className="btn-gold">{T("contactUs")}</Link>
+            <Link href="/cart?mode=wholesale" className="btn-ghost">{T("proQcta")}</Link>
+          </div>
         </div>
       )}
       <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">

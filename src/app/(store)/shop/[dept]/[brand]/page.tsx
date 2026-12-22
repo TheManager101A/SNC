@@ -78,7 +78,18 @@ export default async function BrandProductsPage({
       </div>
 
       {products.length === 0 ? (
-        <div className="grid place-items-center rounded-[30px] border border-dashed border-line-2 px-6 py-24 text-center text-mute">{T("nothingHere")}</div>
+        section ? (
+          <div className="grid place-items-center rounded-[30px] border border-dashed border-line-2 px-6 py-24 text-center text-mute">{T("nothingHere")}</div>
+        ) : (
+          <div className="grid place-items-center rounded-[30px] border border-dashed border-line-2 px-6 py-24 text-center">
+            <p className="font-display text-2xl">{T("brandSoon")}</p>
+            <p className="mt-3 max-w-md text-mute">{T("brandSoonD")}</p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <Link href="/contact" className="btn-gold">{T("contactUs")}</Link>
+              <Link href="/cart?mode=wholesale" className="btn-ghost">{T("proQcta")}</Link>
+            </div>
+          </div>
+        )
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">

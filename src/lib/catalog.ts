@@ -70,12 +70,17 @@ export const getBrand = cache(async (slug: string) => {
 
 /** Brands that carry products in a department (optionally one section), with their product counts. */
 export const getDepartmentBrands = cache(async (departmentId: string, sectionId?: string) => {
-  let q = db().from("sn_products").select("brand_id").eq("active", true).eq("department_id", departmentId);
+  let q = db().from("sn_products").select("brand_id").eq("active", true).eq("department_id", departmentId).limit(5000);
   if (sectionId) q = q.eq("section_id", sectionId);
-  const [{ data: rows }, brands] = await Promise.all([q, getBrands()]);
+  const [{ data: rows }, { data: links }, brands] = await Promise.all([q, db().from("sn_brand_departments").select("brand_id").eq("department_id", departmentId), getBrands()]);
   const counts = new Map<string, number>();
   (rows ?? []).forEach((r) => r.brand_id && counts.set(r.brand_id, (counts.get(r.brand_id) ?? 0) + 1));
-  return brands.filter((b) => counts.has(b.id)).map((b) => ({ ...b, count: counts.get(b.id)! }));
+  // Brands linked to the department show even before they have products (not when filtering by a section)
+  if (!sectionId) (links ?? []).forEach((l) => !counts.has(l.brand_id) && counts.set(l.brand_id, 0));
+  return brands
+    .filter((b) => counts.has(b.id))
+    .map((b) => ({ ...b, count: counts.get(b.id)! }))
+    .sort((a, b) => Number(b.count > 0) - Number(a.count > 0));
 });
 
 /** Section ids of a department that actually have products (optionally of one brand). */
@@ -87,11 +92,12 @@ export const getUsedSections = cache(async (departmentId: string, brandId?: stri
 });
 
 export const getBrandDepartments = cache(async (brandId: string) => {
-  const [{ data }, depts] = await Promise.all([
-    db().from("sn_products").select("department_id").eq("active", true).eq("brand_id", brandId),
+  const [{ data }, { data: links }, depts] = await Promise.all([
+    db().from("sn_products").select("department_id").eq("active", true).eq("brand_id", brandId).limit(5000),
+    db().from("sn_brand_departments").select("department_id").eq("brand_id", brandId),
     getDepartments(),
   ]);
-  const ids = new Set((data ?? []).map((r) => r.department_id));
+  const ids = new Set([...(data ?? []), ...(links ?? [])].map((r) => r.department_id));
   return depts.filter((d) => ids.has(d.id));
 });
 

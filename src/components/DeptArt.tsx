@@ -26,6 +26,18 @@ export function DeptArt({ slug }: { slug: string }) {
       );
     case "devices":
       return <div aria-hidden="true" className={`${c} top-24 h-[130px] w-[130px] rounded-full border-[10px] border-[#3E4A52] shadow-[inset_0_0_0_14px_#1A2024,0_0_50px_rgba(160,200,220,.15)]`} />;
+    case "barber":
+      return (
+        <div aria-hidden="true" className={`${c} top-20 flex flex-col items-center`}>
+          <span className="flex h-4 w-[70px] items-end justify-between rounded-t-md bg-[linear-gradient(90deg,#8c7552,#e6cfa0,#8c7552)] px-1">
+            {Array.from({ length: 9 }).map((_, k) => <i key={k} className="block h-2.5 w-[3px] -translate-y-2 rounded-t-sm bg-[#d8c08f]" />)}
+          </span>
+          <span className="relative h-[170px] w-[78px] rounded-[14px_14px_34px_34px] bg-[linear-gradient(100deg,#151617,#4a4d50_45%,#151617)] shadow-[0_30px_60px_-20px_rgba(0,0,0,.8)]">
+            <span className="absolute left-1/2 top-10 h-12 w-2.5 -translate-x-1/2 rounded-full bg-gold/80" />
+            <span className="absolute bottom-6 left-1/2 h-2 w-10 -translate-x-1/2 rounded-full bg-[#2a2c2e]" />
+          </span>
+        </div>
+      );
     case "salon":
       return <div aria-hidden="true" className={`${c} top-28 h-[90px] w-[140px] rounded-[50px_50px_14px_14px] bg-[linear-gradient(180deg,#6B5D4B,#2B2420)]`} />;
     default:

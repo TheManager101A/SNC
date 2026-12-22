@@ -138,10 +138,18 @@ export async function saveBrand(_: unknown, f: FormData): Promise<{ error?: stri
       ...(logo ? { logo_url: logo } : {}),
       ...(cover ? { cover_url: cover } : {}),
     };
-    const { error } = id
-      ? await db.from("sn_brands").update(row).eq("id", id)
-      : await db.from("sn_brands").insert({ ...row, slug: await uniqueSlug(db, "sn_brands", name) });
+    const { data: saved, error } = id
+      ? await db.from("sn_brands").update(row).eq("id", id).select("id").single()
+      : await db.from("sn_brands").insert({ ...row, slug: await uniqueSlug(db, "sn_brands", name) }).select("id").single();
     if (error) return { error: error.message };
+    if (f.get("depts_sent") === "1") {
+      const depts = f.getAll("dept_ids").map(String).filter(Boolean);
+      await db.from("sn_brand_departments").delete().eq("brand_id", saved.id);
+      if (depts.length) {
+        const { error: e2 } = await db.from("sn_brand_departments").insert(depts.map((department_id) => ({ brand_id: saved.id, department_id })));
+        if (e2) return { error: e2.message };
+      }
+    }
   } catch (e) {
     return { error: (e as Error).message };
   }

@@ -65,12 +65,12 @@ export default async function DeptPage({ params, searchParams }: { params: Promi
               <span aria-hidden="true" className="orbit absolute -bottom-24 -start-16 h-56 w-56 rounded-full border border-dashed border-[var(--orbit)]" />
               <span aria-hidden="true" className="orbit-rev absolute -end-10 -top-10 h-32 w-32 rounded-full border border-[var(--orbit-2)]" />
               <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(201,169,110,.18),transparent_60%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              <span className="absolute end-6 top-5 text-[13px] text-mute">{b.count} {T("productsCount")}</span>
+              <span className="absolute end-6 top-5 text-[13px] text-mute">{b.count > 0 ? `${b.count} ${T("productsCount")}` : T("comingSoon")}</span>
               <div className="relative px-6">
                 {b.logo_url ? (
                   <img src={b.logo_url} alt={b.name} className="mx-auto max-h-20 w-auto object-contain" />
                 ) : (
-                  <span className="block font-serif text-[40px] tracking-[.14em] text-cream transition-colors group-hover:text-gold-2">{b.name}</span>
+                  <span className="block break-words font-serif text-[clamp(28px,3vw,40px)] leading-tight tracking-[.14em] text-cream transition-colors group-hover:text-gold-2">{b.name}</span>
                 )}
                 <span className="mt-2 block text-sm text-mute">{pick(b, "description", lang, "description")}</span>
               </div>

@@ -9,7 +9,7 @@ import { getT } from "@/lib/lang-server";
 export const metadata: Metadata = { title: "Shop" };
 export const dynamic = "force-dynamic";
 
-const BG = ["var(--door-1)", "var(--door-2)", "var(--door-3)", "var(--door-4)", "var(--door-5)", "var(--door-6)"];
+const BG = ["var(--door-1)", "var(--door-2)", "var(--door-3)", "var(--door-4)", "var(--door-5)", "var(--door-6)", "var(--door-7)"];
 
 export default async function ShopPage() {
   const [depts, { lang, T }] = await Promise.all([getDepartments(), getT()]);
@@ -22,12 +22,12 @@ export default async function ShopPage() {
         </div>
         <StepTracker step={1} />
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 2xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {depts.map((d, k) => (
           <Link
             key={d.id}
             href={`/shop/${d.slug}`}
-            className="card-lift group rise relative flex h-[250px] flex-col justify-end overflow-hidden rounded-[24px] border border-line p-5 sm:h-[340px] sm:rounded-[30px] sm:p-8 transition-all duration-500 hover:-translate-y-2 hover:border-gold/50"
+            className={`${depts.length % 2 === 1 && k === 0 ? "col-span-2 " : ""}card-lift group rise relative flex h-[250px] flex-col justify-end overflow-hidden rounded-[24px] border border-line p-5 sm:h-[340px] sm:rounded-[30px] sm:p-8 transition-all duration-500 hover:-translate-y-2 hover:border-gold/50`}
             style={{ background: BG[k % BG.length], animationDelay: `${k * 80}ms` }}
           >
             <span aria-hidden="true" className="orbit absolute -end-20 -top-20 h-64 w-64 rounded-full border border-dashed border-[var(--orbit)] opacity-60" />

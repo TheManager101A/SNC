@@ -5,8 +5,8 @@ import { useLang } from "./LangProvider";
 /** Switches night / day mode; remembered in a cookie so the server renders the right theme. */
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const { lang } = useLang();
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
-  useEffect(() => setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark"), []);
+  const [theme, setTheme] = useState<"dark" | "light">("light");
+  useEffect(() => setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light"), []);
   const next = theme === "dark" ? "light" : "dark";
   const label = { ar: next === "light" ? "الوضع النهاري" : "الوضع الليلي", en: next === "light" ? "Day mode" : "Night mode", ru: next === "light" ? "Дневной режим" : "Ночной режим", he: next === "light" ? "מצב יום" : "מצב לילה" }[lang];
   const flip = () => {

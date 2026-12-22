@@ -167,3 +167,4 @@ textarea.field { height: auto; padding: .75rem 1rem; }
 @media (min-width: 640px) { .fit-row { gap: 1.25rem; } .fit-item { flex-basis: calc((100% - (var(--fit-sm) - 1) * 1.25rem) / var(--fit-sm)); } }
 @media (min-width: 1024px) { .fit-item { flex-basis: calc((100% - (var(--fit-lg) - 1) * 1.25rem) / var(--fit-lg)); } }
 @media (min-width: 1536px) { .fit-item { flex-basis: calc((100% - (var(--fit-xl) - 1) * 1.25rem) / var(--fit-xl)); } }
+.marq-brands:hover { animation-play-state: paused; }

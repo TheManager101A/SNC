@@ -31,6 +31,8 @@ export default async function Home() {
     ? banners.map((b) => ({ kicker: b.kicker ?? "STAR NATION", title: pick(b, "title", lang, "title"), subtitle: pick(b, "subtitle", lang, "subtitle"), image: b.image_url, link: b.link || "/shop", cta: T("shopNow") }))
     : defaults;
   const marquee = brands.length ? brands : [];
+  // Enough copies to fill wide screens; even count so the loop is seamless. ~5s per brand keeps a calm pace.
+  const reps = Math.max(2, Math.ceil(12 / Math.max(1, marquee.length)) * 2);
 
   return (
     <>
@@ -67,8 +69,8 @@ export default async function Home() {
 
       {marquee.length > 0 && (
         <section className="overflow-hidden border-y border-[var(--line-soft)] py-8 sm:py-9" aria-label={T("brands")}>
-          <div className="marq flex w-max gap-16 whitespace-nowrap px-10 font-serif text-3xl tracking-[.12em] text-taupe sm:gap-[90px] sm:text-[40px]">
-            {Array.from({ length: 8 }).flatMap((_, r) =>
+          <div className="marq marq-brands flex w-max gap-16 whitespace-nowrap px-10 font-serif text-3xl tracking-[.12em] text-taupe sm:gap-[90px] sm:text-[40px]" style={{ animationDuration: `${(reps / 2) * marquee.length * 5}s` }}>
+            {Array.from({ length: reps }).flatMap((_, r) =>
               marquee.map((b) => (
                 <span key={`${r}-${b.id}`} className="flex items-center gap-16 sm:gap-[90px]">
                   <Link href={`/brands/${b.slug}`} className="transition-colors hover:text-gold-2">{b.name}</Link>

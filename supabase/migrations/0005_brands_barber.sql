@@ -13,7 +13,7 @@ create policy sn_brand_departments_admin on sn_brand_departments for all using (
 -- Men's barbering department, placed after hair
 update sn_departments set sort = sort + 1 where sort >= 3 and slug <> 'barber';
 insert into sn_departments (slug, name_ar, name_en, name_ru, name_he, tagline, tagline_en, tagline_ru, tagline_he, accent, sort, active)
-values ('barber', 'الحلاقة الرجالية', 'Men''s Barbering', 'Мужской барберинг', 'מספרת גברים',
+values ('barber', 'القسم الرجالي', 'Men''s Section', 'Мужской отдел', 'מחלקת גברים',
         'ماكينات ومنتجات وأدوات القص الرجالي', 'Clippers, products and tools for men''s cuts',
         'Машинки, средства и инструменты для мужских стрижек', 'מכונות, מוצרים וכלים לתספורת גברים', '#A89A86', 3, true)
 on conflict (slug) do nothing;
@@ -50,6 +50,7 @@ insert into sn_brands (slug, name, name_ar, sort, active) values
   ('wunderbar', 'WUNDERBAR', 'وندربار', 44, true),
   ('morfose', 'MORFOSE', 'مورفوز', 45, true),
   ('carina', 'CARINA', 'كارينا', 46, true),
+  ('success', 'SUCCESS', 'سكسس', 47, true),
   ('red-one', 'RED ONE', 'ريد ون', 50, true),
   ('vgr', 'VGR', 'في جي آر', 51, true),
   ('wahl', 'WAHL', 'وول', 52, true),
@@ -62,7 +63,7 @@ select b.id, d.id from (values
   ('kart','nails'), ('chic','nails'), ('da-vinci','nails'), ('jasmin-beauty','nails'),
   ('kadus','hair'), ('zotos','hair'), ('fanola','hair'), ('montibello','hair'), ('trinity','hair'), ('joico','hair'),
   ('oto','hair'), ('24k-gold','hair'), ('nature-shine','hair'), ('bain-de-terre','hair'), ('direction','hair'),
-  ('dimension','hair'), ('nature-touch','hair'), ('sensience','hair'), ('wunderbar','hair'), ('morfose','hair'), ('carina','hair'),
+  ('dimension','hair'), ('nature-touch','hair'), ('sensience','hair'), ('wunderbar','hair'), ('morfose','hair'), ('carina','hair'), ('success','hair'),
   ('red-one','barber'), ('fanola','barber'), ('vgr','barber'), ('wahl','barber'), ('various-barber','barber')
 ) as v(b, d) join sn_brands b on b.slug = v.b join sn_departments d on d.slug = v.d
 on conflict do nothing;

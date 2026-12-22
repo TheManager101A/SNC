@@ -9,5 +9,5 @@ export function fitCols(n: number, opts: number[]): number {
 
 /** CSS vars consumed by the `.fit-row` / `.fit-item` classes. */
 export function fitVars(n: number): React.CSSProperties {
-  return { "--fit-sm": fitCols(n, [2]), "--fit-lg": fitCols(n, [3, 4]), "--fit-xl": fitCols(n, [4, 5, 6]) } as React.CSSProperties;
+  return { "--fit-sm": fitCols(n, [2]), "--fit-lg": fitCols(n, [3, 4, 5]), "--fit-xl": fitCols(n, [4, 5, 6]) } as React.CSSProperties;
 }

@@ -59,7 +59,7 @@ export default async function DeptPage({ params, searchParams }: { params: Promi
             <Link
               key={b.id}
               href={`/shop/${d.slug}/${b.slug}${qs}`}
-              className="fit-item card-lift group rise relative grid h-[220px] place-items-center overflow-hidden rounded-[28px] border border-line bg-coal text-center transition-all duration-500 hover:-translate-y-2 hover:border-gold/60 sm:h-[260px]"
+              className="fit-item card-lift group rise relative grid h-[170px] place-items-center overflow-hidden rounded-[28px] border border-line bg-coal text-center transition-all duration-500 hover:-translate-y-2 hover:border-gold/60 sm:h-[260px]"
               style={{ animationDelay: `${k * 80}ms` }}
             >
               {b.cover_url && <img src={b.cover_url} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25 transition-all duration-700 group-hover:scale-105 group-hover:opacity-40" />}
@@ -71,7 +71,7 @@ export default async function DeptPage({ params, searchParams }: { params: Promi
                 {b.logo_url ? (
                   <img src={b.logo_url} alt={b.name} className="mx-auto max-h-20 w-auto object-contain" />
                 ) : (
-                  <span className="block break-words font-serif text-[clamp(28px,3vw,40px)] leading-tight tracking-[.14em] text-cream transition-colors group-hover:text-gold-2">{b.name}</span>
+                  <span className="block break-words font-serif text-[clamp(20px,3vw,40px)] leading-tight tracking-[.14em] text-cream transition-colors group-hover:text-gold-2">{b.name}</span>
                 )}
                 <span className="mt-2 block text-sm text-mute">{pick(b, "description", lang, "description")}</span>
               </div>

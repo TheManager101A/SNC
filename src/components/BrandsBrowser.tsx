@@ -12,11 +12,11 @@ const norm = (s: string) => s.toLowerCase().replace(/[\s.\-_']/g, "").replace(/[
 
 function Tile({ b, k, soon }: { b: BB; k: number; soon: string }) {
   return (
-    <Link href={b.href} className="fit-item card-lift group rise relative grid h-48 place-items-center overflow-hidden rounded-[28px] border border-line bg-coal text-center transition-all duration-500 hover:-translate-y-2 hover:border-gold/60 sm:h-56" style={{ animationDelay: `${Math.min(k, 12) * 50}ms` }}>
+    <Link href={b.href} className="fit-item card-lift group rise relative grid h-40 place-items-center overflow-hidden rounded-[28px] border border-line bg-coal text-center transition-all duration-500 hover:-translate-y-2 hover:border-gold/60 sm:h-56" style={{ animationDelay: `${Math.min(k, 12) * 50}ms` }}>
       {b.cover && <img src={b.cover} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25 transition-opacity group-hover:opacity-40" />}
       <span aria-hidden="true" className="orbit absolute -bottom-24 -start-16 h-56 w-56 rounded-full border border-dashed border-[var(--orbit)]" />
       <div className="relative px-5">
-        {b.logo ? <img src={b.logo} alt={b.name} className="mx-auto max-h-20 w-auto" /> : <span className="block break-words font-serif text-[clamp(24px,2.6vw,36px)] leading-tight tracking-[.12em] group-hover:text-gold-2">{b.name}</span>}
+        {b.logo ? <img src={b.logo} alt={b.name} className="mx-auto max-h-20 w-auto" /> : <span className="block break-words font-serif text-[clamp(18px,2.6vw,36px)] leading-tight tracking-[.12em] group-hover:text-gold-2">{b.name}</span>}
         {b.desc && <span className="mt-2 block text-sm text-mute">{b.desc}</span>}
       </div>
       {b.count === 0 && <span className="absolute end-5 top-4 text-xs text-mute">{soon}</span>}

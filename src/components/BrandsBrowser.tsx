@@ -16,7 +16,7 @@ function Tile({ b, k, soon }: { b: BB; k: number; soon: string }) {
       {b.cover && <img src={b.cover} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25 transition-opacity group-hover:opacity-40" />}
       <span aria-hidden="true" className="orbit absolute -bottom-24 -start-16 h-56 w-56 rounded-full border border-dashed border-[var(--orbit)]" />
       <div className="relative px-5">
-        {b.logo ? <img src={b.logo} alt={b.name} className="mx-auto max-h-20 w-auto" /> : <span className="block break-words font-serif text-[clamp(15px,9cqi,36px)] leading-tight tracking-[.1em] group-hover:text-gold-2">{b.name}</span>}
+        {b.logo ? <img src={b.logo} alt={b.name} className="mx-auto max-h-20 w-auto" /> : <span className="block break-words font-serif text-[clamp(15px,11cqi,36px)] leading-tight tracking-[.1em] group-hover:text-gold-2">{b.name}</span>}
         {b.desc && <span className="mt-2 block text-sm text-mute">{b.desc}</span>}
       </div>
       {b.count === 0 && <span className="absolute end-5 top-4 text-xs text-mute">{soon}</span>}

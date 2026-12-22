@@ -71,7 +71,7 @@ export default async function DeptPage({ params, searchParams }: { params: Promi
                 {b.logo_url ? (
                   <img src={b.logo_url} alt={b.name} className="mx-auto max-h-20 w-auto object-contain" />
                 ) : (
-                  <span className="block break-words font-serif text-[clamp(16px,9cqi,40px)] leading-tight tracking-[.1em] text-cream transition-colors group-hover:text-gold-2">{b.name}</span>
+                  <span className="block break-words font-serif text-[clamp(16px,11cqi,40px)] leading-tight tracking-[.1em] text-cream transition-colors group-hover:text-gold-2">{b.name}</span>
                 )}
                 <span className="mt-2 block text-sm text-mute">{pick(b, "description", lang, "description")}</span>
               </div>

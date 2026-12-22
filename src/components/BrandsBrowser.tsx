@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { fitVars } from "@/lib/fit";
 
 export type BB = { id: string; slug: string; name: string; name_ar: string | null; desc: string; logo: string | null; cover: string | null; count?: number; href: string };
 export type BGroup = { slug: string; name: string; nameEn: string; accent: string | null; href: string; brands: BB[] };
@@ -11,7 +12,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[\s.\-_']/g, "").replace(/[
 
 function Tile({ b, k, soon }: { b: BB; k: number; soon: string }) {
   return (
-    <Link href={b.href} className="card-lift group rise relative grid h-48 place-items-center overflow-hidden rounded-[28px] border border-line bg-coal text-center transition-all duration-500 hover:-translate-y-2 hover:border-gold/60 sm:h-56" style={{ animationDelay: `${Math.min(k, 12) * 50}ms` }}>
+    <Link href={b.href} className="fit-item card-lift group rise relative grid h-48 place-items-center overflow-hidden rounded-[28px] border border-line bg-coal text-center transition-all duration-500 hover:-translate-y-2 hover:border-gold/60 sm:h-56" style={{ animationDelay: `${Math.min(k, 12) * 50}ms` }}>
       {b.cover && <img src={b.cover} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25 transition-opacity group-hover:opacity-40" />}
       <span aria-hidden="true" className="orbit absolute -bottom-24 -start-16 h-56 w-56 rounded-full border border-dashed border-[var(--orbit)]" />
       <div className="relative px-5">
@@ -70,13 +71,13 @@ export function BrandsBrowser({ groups, rest, L }: { groups: BGroup[]; rest: BB[
                 </div>
                 <Link href={g.href} className="shrink-0 text-sm text-gold hover:text-gold-2">{L.view} <span aria-hidden="true" className="inline-block ltr:rotate-180">←</span></Link>
               </div>
-              <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
+              <div className="fit-row" style={fitVars(g.brands.length)}>
                 {g.brands.map((b, k) => <Tile key={b.id} b={b} k={k} soon={L.soon} />)}
               </div>
             </section>
           ))}
           {restShown.length > 0 && (
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
+            <div className="fit-row" style={fitVars(restShown.length)}>
               {restShown.map((b, k) => <Tile key={b.id} b={b} k={k} soon={L.soon} />)}
             </div>
           )}

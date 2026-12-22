@@ -2,6 +2,7 @@
 import { deleteBrand, saveBrand } from "@/app/admin/actions";
 import { ConfirmButton } from "@/components/admin/Confirm";
 import { EntityForm } from "@/components/admin/EntityForm";
+import { ListFilter } from "@/components/admin/ListFilter";
 import { Card, Chip, PageHead, inp, lbl } from "@/components/admin/ui";
 import { createServerSupabase } from "@/lib/supabase/server";
 
@@ -63,9 +64,9 @@ export default async function BrandsAdmin() {
           <h2 className="mb-4 font-display text-xl">ماركة جديدة</h2>
           <EntityForm action={saveBrand} submit="إضافة الماركة" reset><Fields depts={depts} /></EntityForm>
         </Card>
-        <div className="grid gap-3">
+        <ListFilter groups={depts.map((d) => ({ id: d.id, name: d.name_ar }))} placeholder="ابحث عن ماركة بالاسم…" allLabel="كل الأقسام">
           {((data ?? []) as B[]).map((b) => (
-            <details key={b.id} className="rounded-3xl bg-white p-5">
+            <details key={b.id} data-search={`${b.name} ${b.name_ar ?? ""}`} data-groups={linkedOf(b.id).join(",")} className="rounded-3xl bg-white p-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
                 <span className="flex items-center gap-3">
                   {b.logo_url ? <img src={b.logo_url} alt="" className="h-10 w-16 object-contain" /> : <span className="font-serif text-xl tracking-widest">{b.name}</span>}
@@ -83,7 +84,7 @@ export default async function BrandsAdmin() {
               </div>
             </details>
           ))}
-        </div>
+        </ListFilter>
       </div>
     </>
   );

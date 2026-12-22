@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StepTracker } from "@/components/StepTracker";
 import { getDepartment, getDepartmentBrands, getSections, getUsedSections } from "@/lib/catalog";
+import { fitVars } from "@/lib/fit";
 import { pick } from "@/lib/i18n";
 import { getT } from "@/lib/lang-server";
 
@@ -53,12 +54,12 @@ export default async function DeptPage({ params, searchParams }: { params: Promi
           <Link href="/contact" className="btn-gold mt-7">{T("contactUs")}</Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 2xl:grid-cols-4">
+        <div className="fit-row" style={fitVars(brands.length)}>
           {brands.map((b, k) => (
             <Link
               key={b.id}
               href={`/shop/${d.slug}/${b.slug}${qs}`}
-              className="card-lift group rise relative grid h-[220px] place-items-center overflow-hidden rounded-[28px] border border-line bg-coal text-center transition-all duration-500 hover:-translate-y-2 hover:border-gold/60 sm:h-[260px]"
+              className="fit-item card-lift group rise relative grid h-[220px] place-items-center overflow-hidden rounded-[28px] border border-line bg-coal text-center transition-all duration-500 hover:-translate-y-2 hover:border-gold/60 sm:h-[260px]"
               style={{ animationDelay: `${k * 80}ms` }}
             >
               {b.cover_url && <img src={b.cover_url} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25 transition-all duration-700 group-hover:scale-105 group-hover:opacity-40" />}

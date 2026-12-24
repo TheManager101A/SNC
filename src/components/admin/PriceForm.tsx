@@ -7,8 +7,10 @@ import { btnGold, inp } from "./ui";
 type Line = { id: string; name: string; qty: number; retail_price: number; wholesale_price: number | null };
 
 /** Admin enters a wholesale unit price per line; totals update live; sends the quote back to the trader. */
-export function PriceForm({ id, lines, note, locked }: { id: string; lines: Line[]; note: string | null; locked: boolean }) {
+export function PriceForm({ id, lines, note, locked: closed, status }: { id: string; lines: Line[]; note: string | null; locked: boolean; status: string }) {
   const [state, action, pending] = useActionState(priceQuote, null);
+  const [editing, setEditing] = useState(false);
+  const locked = closed && !editing;
   const [prices, setPrices] = useState<Record<string, string>>(Object.fromEntries(lines.map((l) => [l.id, l.wholesale_price != null ? String(l.wholesale_price) : ""])));
   const [pct, setPct] = useState("");
   const total = lines.reduce((s, l) => s + (Number(prices[l.id]) || 0) * l.qty, 0);
@@ -38,7 +40,7 @@ export function PriceForm({ id, lines, note, locked }: { id: string; lines: Line
                 <td className="text-[#6B5D4B]">{money(l.retail_price)}</td>
                 <td>
                   <label className="sr-only" htmlFor={`p-${l.id}`}>سعر الجملة لـ {l.name}</label>
-                  <input id={`p-${l.id}`} name={`price_${l.id}`} disabled={locked} inputMode="decimal" required value={prices[l.id]} onChange={(e) => setPrices({ ...prices, [l.id]: e.target.value })} placeholder="0.00" className={`${inp} w-28`} />
+                  <input id={`p-${l.id}`} name={`price_${l.id}`} disabled={locked} inputMode="decimal" required value={prices[l.id]} onChange={(e) => setPrices({ ...prices, [l.id]: e.target.value })} placeholder="0.00" className={`${inp} h-9 w-20 px-2 text-center`} />
                 </td>
                 <td className="font-serif text-lg">{prices[l.id] ? money((Number(prices[l.id]) || 0) * l.qty) : "—"}</td>
               </tr>
@@ -60,8 +62,24 @@ export function PriceForm({ id, lines, note, locked }: { id: string; lines: Line
         </div>
       </div>
       {state?.error && <p role="alert" className="mt-3 text-sm text-[#9B2C2C]">{state.error}</p>}
-      {state?.ok && <p role="status" className="mt-3 text-sm text-[#2F6B3A]">تم إرسال العرض للتاجر ✓</p>}
-      {!locked && <button disabled={pending} className={`${btnGold} mt-5 h-12 px-8`}>{pending ? "جارٍ الإرسال…" : "أرسل العرض للتاجر"}</button>}
+      {state?.ok && <p role="status" className="mt-3 text-sm text-[#2F6B3A]">{closed ? "تم حفظ التعديل ✓" : "تم إرسال العرض للتاجر ✓"}</p>}
+      {closed && !editing && (
+        <button type="button" onClick={() => setEditing(true)} className="mt-5 inline-flex h-12 items-center gap-2 rounded-full border border-[#D9CDB8] px-7 font-bold hover:border-gold">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></svg>
+          تعديل الأسعار
+        </button>
+      )}
+      {closed && editing && (
+        <p className="mt-4 rounded-2xl bg-[#FBF8F2] p-3 text-sm text-[#6B5D4B]">
+          {status === "accepted" ? "الطلب معتمد: تعديل الأسعار يحدّث أسعار ومجموع الطلبية الناتجة مباشرة." : "بعد الحفظ يرجع العرض للتاجر بالأسعار الجديدة ليعتمده من جديد."}
+        </p>
+      )}
+      {!locked && (
+        <div className="mt-5 flex flex-wrap gap-3">
+          <button disabled={pending} className={`${btnGold} h-12 px-8`}>{pending ? "جارٍ الحفظ…" : closed ? "حفظ التعديل" : "أرسل العرض للتاجر"}</button>
+          {closed && <button type="button" onClick={() => setEditing(false)} className="h-12 rounded-full px-5 text-[#6B5D4B] hover:text-[#1F1A16]">إلغاء</button>}
+        </div>
+      )}
     </form>
   );
 }

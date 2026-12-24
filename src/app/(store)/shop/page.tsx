@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { DeptArt } from "@/components/DeptArt";
+import { DeptPhoto } from "@/components/DeptPhoto";
 import { StepTracker } from "@/components/StepTracker";
 import { getDepartments } from "@/lib/catalog";
 import { pick } from "@/lib/i18n";
@@ -30,10 +30,10 @@ export default async function ShopPage() {
             className={`${depts.length % 2 === 1 && k === 0 ? "col-span-2 " : ""}card-lift group rise relative flex h-[250px] flex-col justify-end overflow-hidden rounded-[24px] border border-line p-5 sm:h-[340px] sm:rounded-[30px] sm:p-8 transition-all duration-500 hover:-translate-y-2 hover:border-gold/50`}
             style={{ background: BG[k % BG.length], animationDelay: `${k * 80}ms` }}
           >
+            <DeptPhoto src={d.image_url} />
             <span aria-hidden="true" className="orbit absolute -end-20 -top-20 h-64 w-64 rounded-full border border-dashed border-[var(--orbit)] opacity-60" />
             <span className="door-accent absolute start-5 top-5 max-w-[calc(100%-5rem)] truncate font-serif text-xs tracking-[.22em] sm:start-8 sm:top-7 sm:text-base" style={{ color: d.accent }}>{d.name_en.toUpperCase()}</span>
             <span className="absolute end-5 top-5 font-serif text-xl text-taupe sm:end-8 sm:top-7 sm:text-2xl">0{k + 1}</span>
-            <DeptArt slug={d.slug} />
             <h2 className="relative font-display text-xl font-semibold sm:text-3xl">{pick(d, "name", lang)}</h2>
             <p className="relative mt-2 line-clamp-2 text-xs text-sand sm:text-base">{pick(d, "tagline", lang, "tagline")}</p>
             <span className="relative mt-3 flex items-center gap-2 text-sm text-gold sm:mt-5 sm:text-base">

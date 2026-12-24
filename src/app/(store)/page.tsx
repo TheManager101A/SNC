@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { DeptArt } from "@/components/DeptArt";
-import { Hero, type Slide } from "@/components/Hero";
+import { DeptPhoto } from "@/components/DeptPhoto";
+import { Hero, type Slide, type StageItem } from "@/components/Hero";
 import { ProductCard } from "@/components/ProductCard";
 import { SectionHead } from "@/components/SectionHead";
-import { getBanners, getBrands, getDepartments, getProductCount, getProducts } from "@/lib/catalog";
+import { getBanners, getBrands, getDepartments, getProductCount, getPrograms, getProducts, getSettings, getStageProducts } from "@/lib/catalog";
 import { pick, type TKey } from "@/lib/i18n";
 import { getT } from "@/lib/lang-server";
 
@@ -20,7 +21,16 @@ const BOXES: { href: string; t: TKey; d: TKey; i: React.ReactNode; gold?: boolea
 const BG = ["var(--door-1)", "var(--door-2)", "var(--door-3)", "var(--door-4)", "var(--door-5)", "var(--door-6)", "var(--door-7)"];
 
 export default async function Home() {
-  const [{ lang, T }, banners, depts, brands, featured, count] = await Promise.all([getT(), getBanners(), getDepartments(), getBrands(), getProducts({ featured: true, limit: 12 }), getProductCount()]);
+  const [{ lang, T }, banners, depts, brands, featured, count, settings, programs] = await Promise.all([getT(), getBanners(), getDepartments(), getBrands(), getProducts({ featured: true, limit: 12 }), getProductCount(), getSettings(), getPrograms()]);
+  const news = programs.filter((p) => p.announce);
+  const stageIds = [1, 2, 3].map((n) => settings[`hero_p${n}_product`] || "");
+  const stageProducts = await getStageProducts(stageIds.filter(Boolean));
+  const stage: StageItem[] = [1, 2, 3].map((n, k) => {
+    const p = stageProducts.find((x) => x.id === stageIds[k]);
+    const image = settings[`hero_p${n}_image`] || p?.image_url || "";
+    if (!image) return null;
+    return { image, href: p ? `/p/${p.slug}` : null, name: p ? pick(p, "name", lang) : "Star Nation" };
+  });
   const products = featured.length ? featured : await getProducts({ limit: 12 });
   const defaults: Slide[] = [
     { kicker: T("h1Kicker"), title: T("h1Title"), accent: T("h1Accent"), subtitle: T("h1Sub"), link: "/shop", cta: T("shopNow") },
@@ -28,7 +38,7 @@ export default async function Home() {
     { kicker: T("h3Kicker"), title: T("h3Title"), accent: T("h3Accent"), subtitle: T("h3Sub"), link: "/services", cta: T("discoverServices") },
   ];
   const slides: Slide[] = banners.length
-    ? banners.map((b) => ({ kicker: b.kicker ?? "STAR NATION", title: pick(b, "title", lang, "title"), subtitle: pick(b, "subtitle", lang, "subtitle"), image: b.image_url, link: b.link || "/shop", cta: T("shopNow") }))
+    ? banners.map((b) => ({ kicker: b.kicker ?? "STAR NATION", title: pick(b, "title", lang, "title"), accent: pick(b, "accent", lang, "accent") || undefined, subtitle: pick(b, "subtitle", lang, "subtitle"), image: b.image_url, link: b.link || "/shop", cta: pick(b, "cta", lang, "cta") || T("shopNow") }))
     : defaults;
   const marquee = brands.length ? brands : [];
   // Enough copies to fill wide screens; even count so the loop is seamless. ~5s per brand keeps a calm pace.
@@ -36,7 +46,26 @@ export default async function Home() {
 
   return (
     <>
-      <Hero slides={slides} stats={[{ n: String(count), t: T("statProducts") }, { n: String(depts.length), t: T("statDepts") }, { n: "B2B", t: T("statB2B") }, { n: "100%", t: T("statOrig") }]} />
+      <Hero slides={slides} stage={stage} stats={[{ n: String(count), t: T("statProducts") }, { n: String(depts.length), t: T("statDepts") }, { n: "B2B", t: T("statB2B") }, { n: "100%", t: T("statOrig") }]} />
+
+      {news.length > 0 && (
+        <section className="mx-auto max-w-none px-4 pt-6 sm:px-6 lg:px-10 2xl:px-16" aria-label={lang === "ar" ? "إعلانات" : "Announcements"}>
+          <div className="grid gap-3">
+            {news.map((p) => (
+              <Link key={p.id} href={p.kind === "course" ? "/training" : "/services"} className="reveal group flex flex-wrap items-center gap-4 overflow-hidden rounded-[24px] border border-gold/40 bg-[linear-gradient(110deg,color-mix(in_srgb,var(--color-gold)_16%,var(--color-coal)),var(--color-coal)_70%)] p-4 pe-6 transition-colors hover:border-gold sm:flex-nowrap">
+                <span className="sale-badge shrink-0 rounded-full bg-gold px-4 py-1.5 text-sm font-bold text-ink">
+                  {({ ar: p.kind === "course" ? "دورة جديدة" : "خدمة جديدة", en: p.kind === "course" ? "New course" : "New service", ru: p.kind === "course" ? "Новый курс" : "Новая услуга", he: p.kind === "course" ? "קורס חדש" : "שירות חדש" })[lang]}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <b className="font-display text-xl">{pick(p, "title", lang, "title")}</b>
+                  {p.date_label && <span className="ms-3 text-sm text-sand">{p.date_label}</span>}
+                </span>
+                <span aria-hidden="true" className="text-gold transition-transform duration-500 ltr:rotate-180 rtl:group-hover:-translate-x-2 ltr:group-hover:translate-x-2">←</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="mx-auto max-w-none px-4 pb-24 pt-10 sm:px-6 lg:px-10 2xl:px-16">
         <SectionHead eyebrow={T("secDept")} title={T("secDeptTitle")} side={T("secDeptSide")} />
@@ -48,9 +77,9 @@ export default async function Home() {
               className="dept-door group relative flex h-[240px] min-w-0 flex-col justify-end overflow-hidden rounded-[24px] border border-transparent p-5 card-lift hover:border-[var(--orbit)] sm:h-[300px] sm:rounded-[28px] sm:p-7 xl:h-auto xl:flex-1"
               style={{ background: BG[k % BG.length] }}
             >
+              <DeptPhoto src={d.image_url} />
               <span className="door-accent absolute start-5 top-5 max-w-[calc(100%-4.5rem)] truncate font-serif text-xs tracking-[.2em] sm:start-7 sm:top-6 sm:text-[15px]" style={{ color: d.accent }}>{d.name_en.toUpperCase()}</span>
               <span className="absolute end-5 top-5 font-serif text-lg text-mute sm:end-7 sm:top-6">0{k + 1}</span>
-              <DeptArt slug={d.slug} />
               <h3 className="relative font-display text-lg font-semibold sm:text-2xl">{pick(d, "name", lang)}</h3>
               <p className="relative mt-1.5 line-clamp-2 text-xs text-sand sm:text-sm">{pick(d, "tagline", lang, "tagline")}</p>
               <span className="relative mt-4 hidden w-fit items-center gap-2 rounded-full border border-gold/40 px-4 py-1.5 text-sm text-gold opacity-0 transition-all duration-500 group-hover:opacity-100 sm:inline-flex">

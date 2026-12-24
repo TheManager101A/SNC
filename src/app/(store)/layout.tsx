@@ -7,7 +7,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
   const s = await getSettings();
   return (
     <>
-      <Header socials={{ instagram: s.instagram, facebook: s.facebook, tiktok: s.tiktok }} />
+      <Header socials={{ instagram: s.instagram, facebook: s.facebook, tiktok: s.tiktok, snapchat: s.snapchat }} />
       <main className="min-h-[60vh]">{children}</main>
       <Footer />
       <CartDrawer />

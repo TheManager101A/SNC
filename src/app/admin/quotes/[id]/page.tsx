@@ -41,7 +41,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
         </Card>
         <Card>
           <h2 className="mb-4 font-display text-xl">الأصناف والأسعار</h2>
-          <PriceForm id={q.id} lines={q.sn_quote_items} note={q.admin_note} locked={locked} />
+          <PriceForm id={q.id} lines={q.sn_quote_items} note={q.admin_note} locked={locked} status={q.status} />
         </Card>
       </div>
     </>

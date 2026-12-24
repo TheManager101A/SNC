@@ -176,8 +176,10 @@ export async function saveDepartment(f: FormData) {
     active: f.get("active") === "on",
   };
   if (!row.name_ar || !row.name_en) return;
-  if (id) await db.from("sn_departments").update(row).eq("id", id);
-  else await db.from("sn_departments").insert({ ...row, slug: await uniqueSlug(db, "sn_departments", row.name_en) });
+  const img = await upload(db, f.get("image"), "departments");
+  const imageField: { image_url?: string | null } = img ? { image_url: img } : f.get("remove_image") === "on" ? { image_url: null } : {};
+  if (id) await db.from("sn_departments").update({ ...row, ...imageField }).eq("id", id);
+  else await db.from("sn_departments").insert({ ...row, ...imageField, slug: await uniqueSlug(db, "sn_departments", row.name_en) });
   revalidatePath("/", "layout");
 }
 
@@ -206,7 +208,9 @@ export async function saveBanner(_: unknown, f: FormData): Promise<{ error?: str
     const title = str(f, "title");
     if (!title) return { error: "العنوان مطلوب" };
     const img = await upload(db, f.get("image"), "banners");
-    const row = { title, kicker: str(f, "kicker"), subtitle: str(f, "subtitle"), link: str(f, "link"), sort: num(f, "sort") ?? 0, active: f.get("active") === "on", ...(img ? { image_url: img } : {}) };
+    const tr = (k: string) => ({ [k]: str(f, k), [`${k}_en`]: str(f, `${k}_en`), [`${k}_ru`]: str(f, `${k}_ru`), [`${k}_he`]: str(f, `${k}_he`) });
+    const imageField: { image_url?: string | null } = img ? { image_url: img } : f.get("remove_image") === "on" ? { image_url: null } : {};
+    const row: Record<string, unknown> = { ...tr("title"), title, ...tr("accent"), ...tr("subtitle"), ...tr("cta"), kicker: str(f, "kicker"), link: str(f, "link"), sort: num(f, "sort") ?? 0, active: f.get("active") === "on", ...imageField };
     const { error } = id ? await db.from("sn_banners").update(row).eq("id", id) : await db.from("sn_banners").insert(row);
     if (error) return { error: error.message };
   } catch (e) {
@@ -240,8 +244,9 @@ export async function priceQuote(_: unknown, f: FormData): Promise<{ error?: str
     prices.push({ id: k.slice(6), price: n });
   }
   const { error } = await db.rpc("sn_price_quote", { p_quote: id, p_prices: prices, p_note: str(f, "note") ?? "", p_days: num(f, "days") ?? 7 });
-  if (error) return { error: error.message.includes("missing") ? "أدخل سعر جملة لكل صنف" : "تعذّر إرسال العرض" };
+  if (error) return { error: error.message.includes("missing") ? "أدخل سعر جملة لكل صنف" : "تعذّر حفظ العرض" };
   revalidatePath("/admin", "layout");
+  revalidatePath("/account");
   return { ok: true };
 }
 
@@ -335,5 +340,56 @@ export async function toggleOffer(f: FormData) {
 export async function deleteOffer(f: FormData) {
   const db = await ctx();
   await db.from("sn_offers").delete().eq("id", String(f.get("id")));
+  revalidatePath("/", "layout");
+}
+
+/* ───────── hero stage products ───────── */
+export async function saveHeroProducts(_: unknown, f: FormData): Promise<{ error?: string; ok?: boolean }> {
+  const db = await ctx();
+  try {
+    const rows: { key: string; value: string }[] = [];
+    for (const n of [1, 2, 3]) {
+      rows.push({ key: `hero_p${n}_product`, value: str(f, `p${n}_product`) ?? "" });
+      const img = await upload(db, f.get(`p${n}_image`), "hero");
+      if (img) rows.push({ key: `hero_p${n}_image`, value: img });
+      else if (f.get(`p${n}_remove`) === "on") rows.push({ key: `hero_p${n}_image`, value: "" });
+    }
+    const { error } = await db.from("sn_settings").upsert(rows);
+    if (error) return { error: error.message };
+  } catch (e) {
+    return { error: (e as Error).message };
+  }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/* ───────── courses & services ───────── */
+export async function saveProgram(_: unknown, f: FormData): Promise<{ error?: string; ok?: boolean }> {
+  const db = await ctx();
+  const id = str(f, "id");
+  try {
+    const title = str(f, "title");
+    if (!title) return { error: "العنوان مطلوب" };
+    const kind = f.get("kind") === "service" ? "service" : "course";
+    const img = await upload(db, f.get("image"), "programs");
+    const imageField: { image_url?: string | null } = img ? { image_url: img } : f.get("remove_image") === "on" ? { image_url: null } : {};
+    const tr = (k: string) => ({ [`${k}_en`]: str(f, `${k}_en`), [`${k}_ru`]: str(f, `${k}_ru`), [`${k}_he`]: str(f, `${k}_he`) });
+    const row: Record<string, unknown> = {
+      kind, title, ...tr("title"), description: str(f, "description"), ...tr("description"),
+      date_label: str(f, "date_label"), price: num(f, "price"), sort: num(f, "sort") ?? 0,
+      announce: f.get("announce") === "on", active: f.get("active") === "on", ...imageField,
+    };
+    const { error } = id ? await db.from("sn_programs").update(row).eq("id", id) : await db.from("sn_programs").insert(row);
+    if (error) return { error: error.message };
+  } catch (e) {
+    return { error: (e as Error).message };
+  }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function deleteProgram(f: FormData) {
+  const db = await ctx();
+  await db.from("sn_programs").delete().eq("id", String(f.get("id")));
   revalidatePath("/", "layout");
 }

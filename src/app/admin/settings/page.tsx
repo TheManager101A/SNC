@@ -2,6 +2,7 @@ import { addAdmin, repriceFromSupplier, saveSettings } from "@/app/admin/actions
 import { ConfirmButton } from "@/components/admin/Confirm";
 import { EntityForm } from "@/components/admin/EntityForm";
 import { Card, PageHead, btnLine, inp, lbl } from "@/components/admin/ui";
+import { SocialIcon, type Socials } from "@/components/Social";
 import { createServerSupabase } from "@/lib/supabase/server";
 
 const FIELDS: [string, string, boolean?][] = [
@@ -14,6 +15,7 @@ const FIELDS: [string, string, boolean?][] = [
   ["instagram", "رابط إنستغرام", true],
   ["facebook", "رابط فيسبوك", true],
   ["tiktok", "رابط تيك توك", true],
+  ["snapchat", "رابط سناب شات", true],
 ];
 
 export default async function SettingsAdmin() {
@@ -28,7 +30,7 @@ export default async function SettingsAdmin() {
           <EntityForm action={saveSettings} submit="حفظ الإعدادات">
             <div className="grid gap-3 sm:grid-cols-2">
               {FIELDS.map(([k, t, ltr]) => (
-                <label key={k} className={lbl}>{t}<input name={`s_${k}`} defaultValue={s[k] ?? ""} dir={ltr ? "ltr" : undefined} className={inp} /></label>
+                <label key={k} className={lbl}><span className="flex items-center gap-1.5">{["instagram", "facebook", "tiktok", "snapchat"].includes(k) && <SocialIcon k={k as keyof Socials} />}{t}</span><input name={`s_${k}`} defaultValue={s[k] ?? ""} dir={ltr ? "ltr" : undefined} className={inp} /></label>
               ))}
             </div>
             <label className={lbl}>نبذة «من نحن»<textarea name="s_about" rows={4} defaultValue={s.about ?? ""} className={`${inp} h-auto py-2.5`} /></label>

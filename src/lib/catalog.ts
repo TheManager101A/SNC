@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { createPublicClient } from "@/lib/supabase/public";
 
-export type Department = { id: string; slug: string; name_ar: string; name_en: string; name_ru: string | null; tagline: string | null; tagline_en: string | null; tagline_ru: string | null; accent: string; sort: number };
+export type Department = { id: string; slug: string; name_ar: string; name_en: string; name_ru: string | null; tagline: string | null; tagline_en: string | null; tagline_ru: string | null; accent: string; sort: number; image_url?: string | null };
 export type Section = { id: string; department_id: string; slug: string; name_ar: string; name_en: string | null; name_ru: string | null; sort: number };
 export type Brand = { id: string; slug: string; name: string; name_ar: string | null; description: string | null; description_en: string | null; description_ru: string | null; logo_url: string | null; cover_url: string | null };
 export type Product = {
@@ -31,7 +31,7 @@ export type Product = {
   department: { slug: string; name_ar: string; name_en: string; name_ru: string | null; name_he?: string | null } | null;
   section: { name_ar: string; name_en: string | null; name_ru: string | null } | null;
 };
-export type Banner = { id: string; kicker: string | null; title: string; title_en: string | null; title_ru: string | null; subtitle: string | null; subtitle_en: string | null; subtitle_ru: string | null; image_url: string | null; link: string | null };
+export type Banner = { id: string; kicker: string | null; title: string; subtitle: string | null; accent: string | null; cta: string | null; image_url: string | null; link: string | null; [k: string]: string | number | boolean | null };
 
 const PRODUCT_COLS =
   "id, slug, name_ar, name_en, name_ru, name_he, description, description_en, description_ru, description_he, size_label, base_price:price, price:sn_sale_price, discount_pct:sn_discount_pct, compare_price, stock, image_url, images, tag, featured, brand_id, department_id, section_id, brand:sn_brands(name, slug), department:sn_departments(slug, name_ar, name_en, name_ru, name_he), section:sn_sections(name_ar, name_en, name_ru, name_he)";
@@ -149,11 +149,27 @@ export const getProduct = cache(async (slug: string) => {
 });
 
 export const getBanners = cache(async (): Promise<Banner[]> => {
-  const { data } = await db().from("sn_banners").select("id, kicker, title, title_en, title_ru, subtitle, subtitle_en, subtitle_ru, image_url, link").eq("active", true).order("sort");
+  const { data } = await db().from("sn_banners").select("*").eq("active", true).order("sort");
   return (data ?? []) as Banner[];
 });
 
 export const getSettings = cache(async (): Promise<Record<string, string>> => {
   const { data } = await db().from("sn_settings").select("key, value");
   return Object.fromEntries((data ?? []).map((r) => [r.key, r.value ?? ""]));
+});
+
+/** Products shown floating around the logo on the home hero. */
+export async function getStageProducts(ids: string[]) {
+  if (!ids.length) return [];
+  const { data } = await db().from("sn_products").select("id, slug, name_ar, name_en, name_ru, name_he, image_url").in("id", ids).eq("active", true);
+  return (data ?? []) as { id: string; slug: string; name_ar: string; name_en: string | null; name_ru: string | null; name_he: string | null; image_url: string | null }[];
+}
+
+export type Program = { id: string; kind: "course" | "service"; title: string; description: string | null; image_url: string | null; date_label: string | null; price: number | null; announce: boolean; sort: number; [k: string]: string | number | boolean | null };
+
+export const getPrograms = cache(async (kind?: "course" | "service"): Promise<Program[]> => {
+  let q = db().from("sn_programs").select("*").eq("active", true).order("announce", { ascending: false }).order("sort").order("created_at", { ascending: false });
+  if (kind) q = q.eq("kind", kind);
+  const { data } = await q;
+  return (data ?? []) as Program[];
 });

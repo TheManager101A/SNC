@@ -11,6 +11,7 @@ export async function Footer() {
     { k: "instagram", t: "Instagram" },
     { k: "facebook", t: "Facebook" },
     { k: "tiktok", t: "TikTok" },
+    { k: "snapchat", t: "Snapchat" },
   ].filter((x) => s[x.k]);
   return (
     <footer className="mt-10 border-t border-line bg-[var(--deep)]">
@@ -19,7 +20,7 @@ export async function Footer() {
           <img src="/logo-cream.png" alt="Star Nation Cosmetics" className="logo-night h-24 w-auto" />
           <img src="/logo-dark.png" alt="Star Nation Cosmetics" className="logo-day h-24 w-auto" />
           <p className="mt-5 max-w-xs leading-8 text-mute">{T("footerAbout")}</p>
-          <SocialLinks s={{ instagram: s.instagram, facebook: s.facebook, tiktok: s.tiktok }} className="mt-6" />
+          <SocialLinks s={{ instagram: s.instagram, facebook: s.facebook, tiktok: s.tiktok, snapchat: s.snapchat }} className="mt-6" />
         </div>
         <div>
           <h2 className="mb-4 font-medium text-gold">{T("shop")}</h2>

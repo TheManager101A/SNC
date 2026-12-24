@@ -17,6 +17,7 @@ export default async function ContactPage() {
     s.instagram && { t: "Instagram", v: follow, href: s.instagram },
     s.facebook && { t: "Facebook", v: follow, href: s.facebook },
     s.tiktok && { t: "TikTok", v: follow, href: s.tiktok },
+    s.snapchat && { t: "Snapchat", v: follow, href: s.snapchat },
   ].filter(Boolean) as { t: string; v: string; href?: string; ltr?: boolean }[];
   return (
     <>
